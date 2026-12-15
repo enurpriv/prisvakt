@@ -73,6 +73,13 @@
   .forklaring { display: flex; gap: 16px; flex-wrap: wrap; padding: 4px 16px 12px; font-size: 14px; color: var(--svak); }
 
   .liten { color: var(--svak); font-size: 14px; }
+  .vakt { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .vakt a { display: block; padding: 12px 16px; border-bottom: 1px solid var(--kant); color: var(--tekst); text-decoration: none; }
+  .vakt a:hover { background: #252932; }
+  .status { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-top: 4px; }
+  .status.ikke { background: #2c303a; color: var(--svak); }
+  .status.kan-ikke { background: rgba(255,159,67,.15); color: var(--f4); }
+  .status.funnet { background: var(--gronn); color: #062; font-weight: 700; }
   .kal { padding: 14px 18px; }
   code { background: #0e1014; padding: 2px 6px; border-radius: 6px; font-size: 13px; word-break: break-all; }
   footer { margin: 30px 0 10px; color: #6c7280; font-size: 13px; }
@@ -122,6 +129,10 @@
 
   <h3>Totalpris over tid</h3>
   <div class="boks graf"><div id="graf"></div><div class="forklaring" id="forklaring"></div></div>
+
+  <h3>Butikker vi holder øye med</h3>
+  <div class="boks"><div class="vakt" id="vakt"></div></div>
+  <p class="liten">Disse butikkene har ikke P3C ennå. Programmet søker hos dem hver gang det kjører, og sier fra når den dukker opp.</p>
 
   <h3>Varsler i Google Kalender</h3>
   <div class="boks kal">
@@ -192,6 +203,11 @@ function vis(d) {
   document.getElementById("tabell").innerHTML = `<tr class="hode"><th>Butikk</th><th>Type</th><th class="tall">Pris</th>
     <th class="tall">Frakt</th><th class="tall">Total</th><th class="tall">Siden start</th><th>Lager</th></tr>` + rader;
 
+  document.getElementById("vakt").innerHTML = Object.entries(d.nye_butikker || {}).map(([n, v]) => {
+    const [kl, tekst] = v.status === "funnet" ? ["funnet", "Funnet!"] :
+      v.status === "ikke funnet" ? ["ikke", "Ikke inne ennå"] : ["kan-ikke", "Kan ikke sjekkes automatisk"];
+    return `<a href="${esc(v.sok)}" target="_blank" title="${esc(v.status)}"><b>${esc(n)}</b><br><span class="status ${kl}">${tekst}</span></a>`;
+  }).join("");
   tegnGraf(butikker);
   const url = new URL("prisvakt.ics", location.href).href;
   document.getElementById("kalUrl").textContent = url;
