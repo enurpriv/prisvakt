@@ -1,0 +1,200 @@
+{
+ "butikker": {
+  "3djake": {
+   "historikk": [
+    {
+     "dato": "2026-12-15",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
+    }
+   ],
+   "navn": "3DJake Norge",
+   "url": "https://www.3djake.no/bambu-lab/p3c-combo",
+   "type": "Nettbutikk",
+   "sted": "Østerrike, selger i kroner",
+   "valuta": "NOK",
+   "frakt_tekst": "Gratis frakt over 1 050 kr",
+   "siste": {
+    "pris": 13253,
+    "forpris": 15185,
+    "lager": "På lager fra og med 13",
+    "kilde": "nettsiden",
+    "feil": null,
+    "valuta": "NOK",
+    "pris_original": 13253.0,
+    "kampanje": true,
+    "frakt": 0,
+    "total": 13253,
+    "dato": "2026-12-15"
+   },
+   "forste": {
+    "dato": "2026-12-15",
+    "pris": 13253,
+    "frakt": 0,
+    "total": 13253,
+    "kampanje": true
+   },
+   "endring_prosent": -0.0,
+   "varsel_aktivt": false
+  },
+  "polyalkemi": {
+   "historikk": [
+    {
+     "dato": "2026-12-15",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
+    }
+   ],
+   "navn": "Polyalkemi",
+   "url": "https://polyalkemi.no/bambu-lab/pf006-p-plus-sa018-eu/bambu-lab-p3c-ams-combo",
+   "type": "Nettbutikk",
+   "sted": "Norge",
+   "valuta": "NOK",
+   "frakt_tekst": "Vises i kassen",
+   "siste": {
+    "pris": 14490,
+    "forpris": null,
+    "lager": "Ikke på lager",
+    "kilde": "nettsiden",
+    "feil": null,
+    "valuta": "NOK",
+    "pris_original": 14490.0,
+    "kampanje": false,
+    "frakt": null,
+    "total": 14490,
+    "dato": "2026-12-15"
+   },
+   "forste": {
+    "dato": "2026-12-15",
+    "pris": 14490,
+    "frakt": null,
+    "total": 14490,
+    "kampanje": false
+   },
+   "endring_prosent": -0.0,
+   "varsel_aktivt": false
+  },
+  "elefun": {
+   "historikk": [
+    {
+     "dato": "2026-12-15",
+     "pris": 1000,
+     "frakt": null,
+     "total": 1000,
+     "kampanje": false
+    }
+   ],
+   "navn": "Elefun",
+   "url": "https://www.elefun.no/vare-76408/3d-print-printere-bambu-lab-p3c-ams-combo",
+   "type": "Nettbutikk",
+   "sted": "Grimstad",
+   "valuta": "NOK",
+   "frakt_tekst": "Vises i kassen",
+   "siste": {
+    "pris": 1000,
+    "forpris": null,
+    "lager": null,
+    "kilde": "nettsiden",
+    "feil": null,
+    "valuta": "NOK",
+    "pris_original": 1000.0,
+    "kampanje": false,
+    "frakt": null,
+    "total": 1000,
+    "dato": "2026-12-15"
+   },
+   "forste": {
+    "dato": "2026-12-15",
+    "pris": 1000,
+    "frakt": null,
+    "total": 1000,
+    "kampanje": false
+   },
+   "endring_prosent": -0.0,
+   "varsel_aktivt": false
+  },
+  "bambu_eu": {
+   "historikk": [
+    {
+     "dato": "2026-12-15",
+     "pris": 12461,
+     "frakt": 0,
+     "total": 12461,
+     "kampanje": false
+    }
+   ],
+   "navn": "Bambu Lab EU",
+   "url": "https://eu.store.bambulab.com/no/products/p3c",
+   "type": "Nettbutikk",
+   "sted": "EU, selger i euro",
+   "valuta": "EUR",
+   "frakt_tekst": "Gratis frakt til Norge over 119 €",
+   "siste": {
+    "pris": 12461,
+    "forpris": null,
+    "lager": null,
+    "kilde": "manuelt registrert pris",
+    "feil": "Kunne ikke lese siden (butikken sendte oss til en annen lands nettbutikk)",
+    "valuta": "EUR",
+    "pris_original": 1149,
+    "kampanje": false,
+    "frakt": 0,
+    "total": 12461,
+    "dato": "2026-12-15"
+   },
+   "forste": {
+    "dato": "2026-12-15",
+    "pris": 12461,
+    "frakt": 0,
+    "total": 12461,
+    "kampanje": false
+   },
+   "endring_prosent": -0.0,
+   "varsel_aktivt": false
+  }
+ },
+ "varsler": [],
+ "oppdatert": "2026-12-15T18:12+01:00",
+ "euro": {
+  "kurs": 10.845,
+  "dato": "2026-12-15"
+ },
+ "nye_butikker": {
+  "Komplett": {
+   "status": "ikke funnet",
+   "sok": "https://www.komplett.no/search?q=bambu%20p3c"
+  },
+  "Elkjøp": {
+   "status": "kunne ikke sjekke (HTTP Error 429: Too Many Requests)",
+   "sok": "https://www.elkjop.no/search?q=bambu%20p3c"
+  },
+  "Power": {
+   "status": "funnet",
+   "sok": "https://www.power.no/search/?q=bambu%20p3c"
+  },
+  "Kjell & Company": {
+   "status": "ikke funnet",
+   "sok": "https://www.kjell.com/no/sok?query=bambu%20p3c"
+  },
+  "NetOnNet": {
+   "status": "ikke funnet",
+   "sok": "https://www.netonnet.no/search?query=bambu%20p3c"
+  },
+  "Proshop": {
+   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
+   "sok": "https://www.proshop.no/?s=bambu+p3c"
+  },
+  "Multicom": {
+   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
+   "sok": "https://www.multicom.no/search?q=bambu+p3c"
+  },
+  "Dustin Home": {
+   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
+   "sok": "https://www.dustinhome.no/search/bambu%20p3c"
+  }
+ }
+}
