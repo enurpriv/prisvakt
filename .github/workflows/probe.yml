@@ -1,0 +1,10 @@
+name: Probe (midlertidig)
+on:
+  push:
+    paths: ["verktoy/probe.py", ".github/workflows/probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 verktoy/probe.py
