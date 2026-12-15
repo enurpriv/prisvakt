@@ -1,0 +1,25 @@
+{
+  "_forklaring": "Butikkene som overvåkes. Endre her for å legge til eller fjerne. frakt: kroner (0 = gratis), null = ukjent. manuell_pris brukes bare hvis siden ikke kan leses.",
+  "butikker": [
+    {"id": "3djake", "navn": "3DJake Norge", "url": "https://www.3djake.no/bambu-lab/p3c-combo",
+     "type": "Nettbutikk", "sted": "Østerrike, selger i kroner", "valuta": "NOK", "frakt": 0,
+     "frakt_tekst": "Gratis frakt over 1 050 kr"},
+    {"id": "polyalkemi", "navn": "Polyalkemi", "url": "https://polyalkemi.no/bambu-lab/pf006-p-plus-sa018-eu/bambu-lab-p3c-ams-combo",
+     "type": "Nettbutikk", "sted": "Norge", "valuta": "NOK", "frakt": null, "frakt_tekst": "Vises i kassen"},
+    {"id": "elefun", "navn": "Elefun", "url": "https://www.elefun.no/vare-76408/3d-print-printere-bambu-lab-p3c-ams-combo",
+     "type": "Nettbutikk", "sted": "Grimstad", "valuta": "NOK", "frakt": null, "frakt_tekst": "Vises i kassen"},
+    {"id": "bambu_eu", "navn": "Bambu Lab EU", "url": "https://eu.store.bambulab.com/no/products/p3c",
+     "type": "Nettbutikk", "sted": "EU, selger i euro", "valuta": "EUR", "frakt": 0,
+     "frakt_tekst": "Gratis frakt til Norge over 119 €", "manuell_pris": 1149}
+  ],
+  "lete_etter_nye": {
+    "Komplett": "https://www.komplett.no/search?q=bambu%20p3c",
+    "Elkjøp": "https://www.elkjop.no/search?q=bambu%20p3c",
+    "Power": "https://www.power.no/search/?q=bambu%20p3c",
+    "Kjell & Company": "https://www.kjell.com/no/sok?query=bambu%20p3c",
+    "NetOnNet": "https://www.netonnet.no/search?query=bambu%20p3c",
+    "Proshop": "https://www.proshop.no/?s=bambu+p3c",
+    "Multicom": "https://www.multicom.no/search?q=bambu+p3c",
+    "Dustin Home": "https://www.dustinhome.no/search/bambu%20p3c"
+  }
+}

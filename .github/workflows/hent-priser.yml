@@ -1,0 +1,35 @@
+# Henter P3C-prisene mandag, onsdag og fredag kl. 22 norsk tid.
+# GitHub regner i UTC, så jobben startes både kl. 20 og 21 UTC,
+# og programmet kjører bare den gangen klokka er 22 i Oslo (sommer- og vintertid).
+name: Hent priser
+on:
+  schedule:
+    - cron: "0 20 * * 1,3,5"
+    - cron: "0 21 * * 1,3,5"
+  push:
+    paths: ["hent_priser.py", "butikker.json", ".github/workflows/hent-priser.yml"]
+  workflow_dispatch:       # gjør det mulig å trykke «Run workflow» selv
+permissions:
+  contents: write
+concurrency: prisvakt
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hent priser
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 hent_priser.py --planlagt
+          else
+            python3 hent_priser.py
+          fi
+      - name: Lagre hvis noe er endret
+        run: |
+          git config user.name "prisvakt-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data prisvakt.ics
+          git diff --cached --quiet && exit 0
+          git commit -m "Oppdaterte priser"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
