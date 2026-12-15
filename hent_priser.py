@@ -68,7 +68,7 @@ def les_3djake(side):
     pris = tall(re.search(r'product:price:amount" content="([\d.]+)', side).group(1))
     m = re.search(r"kr ([\d\s\u00a0]+) kr ([\d\s\u00a0]+) -(\d+)\s?%", tekst)
     forpris = tall(m.group(2)) if m else None
-    lager = re.search(r"(På lager[^.(]{0,40}|Ikke på lager|Midlertidig utsolgt|Forhåndsbestill[^.(]{0,30})", tekst)
+    lager = re.search(r"(På lager fra og med \d+\. \w+|På lager|Ikke på lager|Midlertidig utsolgt|Forhåndsbestill\w*)", tekst)
     return pris, forpris, lager.group(1).strip() if lager else None
 
 
@@ -85,20 +85,12 @@ def les_polyalkemi(side):
 
 
 def les_elefun(side):
-    tekst = ren_tekst(side)
-    pris = None
-    for mønster in [r'itemprop="price" content="([\d.,]+)"', r'"price"\s*:\s*"?([\d.,]+)',
-                    r"product:price:amount\" content=\"([\d.,]+)"]:
-        m = re.search(mønster, side)
-        if m:
-            pris = tall(m.group(1)); break
-    if pris is None:
-        m = re.search(r"([\d\s\u00a0]{4,9}),-", tekst)
-        pris = tall(m.group(1)) if m else None
-    m = re.search(r"(?i)(?:før|veil\.? ?pris|ord\.? ?pris)[:\s]*(?:kr)?\s*([\d\s\u00a0]{4,9})", tekst)
-    forpris = tall(m.group(1)) if m else None
-    m = re.search(r"(?i)(\d+\s*stk på lager|på lager[^.]{0,30}|ikke på lager|bestillingsvare|forventet[^.]{0,40})", tekst)
-    return pris, forpris, m.group(1).strip() if m else None
+    pris = tall(re.search(r'prod_price_current">\s*<span>kr </span>\s*([\d.\s]+,-)', side).group(1))
+    forpris = None
+    m = re.search(r'prod_price_previous" style="([^"]*)".*?prod_price_previousprice">([^<]+)<', side, re.S)
+    if m and "hidden" not in m.group(1):
+        forpris = tall(m.group(2))
+    return pris, forpris, None        # Elefun viser ikke lagerstatus på en måte vi kan lese sikkert
 
 
 def les_bambu_eu(side):
@@ -148,8 +140,10 @@ def let_etter_nye(kandidater, kjente):
             continue
         try:
             _, side = hent_side(url)
-            treff = re.search(r'href="([^"]*p3c[^"]*)"', side, re.I) or \
-                re.search(r'"name"\s*:\s*"[^"]*P3C[^"]*"', side)
+            # en produktlenke med «p3c» i, men ikke selve søkelenken
+            lenker = [l for l in re.findall(r'href="([^"]+)"', side)
+                      if "p3c" in l.lower() and not re.search(r"(?i)search|sok|[?&]q=|query=", l)]
+            treff = lenker or re.search(r'"name"\s*:\s*"[^"]*P3C[^"]*"', side)
             funn[navn] = {"status": "funnet" if treff else "ikke funnet", "sok": url}
         except Exception as e:
             funn[navn] = {"status": f"kunne ikke sjekke ({e})", "sok": url}
