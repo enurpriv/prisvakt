@@ -1,34 +1,41 @@
-"""Midlertidig test: hvilke butikker svarer, og hvilke P3C-lenker finnes."""
-import re, sys, urllib.request, html, json
+"""Midlertidig test 2: produktsider."""
+import re, urllib.request, html, json, http.client, urllib.error
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-SOK = {
- "polyalkemi": "https://polyalkemi.no/search?q=bambu+p3c",
- "elefun": "https://www.elefun.no/search?q=bambu+p3c",
- "3djake": "https://www.3djake.no/search?keyword=bambu%20p3c",
- "bambu_eu": "https://eu.store.bambulab.com/no/products/p3c",
- "komplett": "https://www.komplett.no/search?q=bambu%20p3c",
- "elkjop": "https://www.elkjop.no/search?q=bambu%20p3c",
- "power": "https://www.power.no/search/?q=bambu%20p3c",
- "kjell": "https://www.kjell.com/no/sok?query=bambu%20p3c",
- "proshop": "https://www.proshop.no/?s=bambu+p3c",
- "netonnet": "https://www.netonnet.no/search?query=bambu%20p3c",
- "multicom": "https://www.multicom.no/search?q=bambu+p3c",
- "dustin": "https://www.dustinhome.no/search/bambu%20p3c",
- "prisjakt": "https://www.prisjakt.no/search?search=bambu%20p3c",
-}
-for navn, url in SOK.items():
+H = {"User-Agent": UA, "Accept-Language": "nb-NO,nb;q=0.9,en;q=0.5", "Accept": "text/html,application/xhtml+xml"}
+class Ingen(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k): return None
+def hent(url, folg=True, ekstra=None):
+    h = dict(H); h.update(ekstra or {})
+    op = urllib.request.build_opener() if folg else urllib.request.build_opener(Ingen)
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "nb-NO,nb;q=0.9", "Accept": "text/html,application/xhtml+xml"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            t = r.read().decode("utf-8", "replace"); kode = r.status; endelig = r.url
-    except Exception as e:
-        print(f"== {navn}: FEIL {e}"); continue
-    lenker = sorted(set(m for m in re.findall(r'href="([^"]+)"', t) if re.search(r'p3c', m, re.I)))
-    ld = re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', t, re.S)
-    priser = re.findall(r'"price"\s*:\s*"?([\d.,]+)', t)[:8]
-    print(f"== {navn}: {kode} {len(t)} tegn -> {endelig}")
-    print("   lenker:", lenker[:12])
-    print("   ld+json:", len(ld), " price-felt:", priser)
-    for m in re.finditer(r'.{0,80}P3C.{0,120}', t, re.I):
-        s = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', m.group(0))))
-        if re.search(r'\d', s): print("   tekst:", s[:200]); break
+        with op.open(urllib.request.Request(url, headers=h), timeout=30) as r:
+            return r.status, r.url, dict(r.headers), r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, url, dict(e.headers), e.read().decode("utf-8", "replace")
+def vis(navn, url, **kw):
+    try: kode, endelig, hd, t = hent(url, **kw)
+    except Exception as e: print(f"== {navn}: FEIL {e}"); return
+    print(f"== {navn}: {kode} {len(t)} -> {endelig}  Location={hd.get('Location') or hd.get('location')}")
+    for ld in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', t, re.S):
+        print("   LD:", re.sub(r'\s+', ' ', ld)[:900])
+    for m in re.findall(r'<meta[^>]+(?:price|availability)[^>]*>', t, re.I)[:6]: print("   META:", m[:200])
+    for ord_ in ["førpris", "Førpris", "Tilbud", "tilbud", "Kampanje", "lager", "Lager", "Frakt", "frakt", "€", "EUR", "kr"]:
+        m = re.search(r'.{0,100}' + re.escape(ord_) + r'.{0,100}', re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))))
+        if m: print(f"   [{ord_}]", m.group(0)[:200])
+    return t
+vis("polyalkemi", "https://polyalkemi.no/bambu-lab/pf006-p-plus-sa018-eu/bambu-lab-p3c-ams-combo")
+vis("3djake", "https://www.3djake.no/bambu-lab/p3c-combo")
+for u in ["https://www.elefun.no/sok?q=bambu+p3c", "https://www.elefun.no/search?query=bambu+p3c", "https://www.elefun.no/catalogsearch/result/?q=bambu+p3c", "https://www.elefun.no/"]:
+    try:
+        k, e, hd, t = hent(u)
+        print("== elefun", u, k, len(t), sorted(set(x for x in re.findall(r'href="([^"]+)"', t) if re.search('p3c|bambu', x, re.I)))[:15])
+    except Exception as ex: print("== elefun", u, "FEIL", ex)
+vis("bambu_eu_no_noredirect", "https://eu.store.bambulab.com/no/products/p3c", folg=False)
+t = vis("bambu_eu_de_cookie", "https://eu.store.bambulab.com/no/products/p3c", ekstra={"Cookie": "bbl_region=EU; region=EU; country=NO; store_country=NO"})
+k, e, hd, t = hent("https://eu.store.bambulab.com/no/products/p3c", folg=False)
+print("   set-cookie:", hd.get("Set-Cookie"))
+print("   body start:", t[:500])
+try:
+    k, e, hd, t = hent("https://www.elkjop.no/search?q=bambu%20p3c")
+    print("== elkjop", k, sorted(set(x for x in re.findall(r'href="([^"]+)"', t) if re.search('p3c', x, re.I))))
+except Exception as ex: print("== elkjop FEIL", ex)
