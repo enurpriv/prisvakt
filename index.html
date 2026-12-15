@@ -52,12 +52,13 @@
   /* Tabell */
   table { width: 100%; border-collapse: collapse; min-width: 720px; }
   th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--kant); white-space: nowrap; }
+  td.lager { white-space: normal; min-width: 120px; }
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--svak); font-weight: 600; }
   tr:last-child td { border-bottom: 0; }
   td.tall { text-align: right; font-variant-numeric: tabular-nums; }
   th.tall { text-align: right; }
   .total { font-weight: 800; font-size: 18px; }
-  .beste td { background: rgba(62,207,142,.08); }
+  .beste { background: rgba(62,207,142,.08); }
   .prikk { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
   .merke { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin: 2px 4px 2px 0; border: 1px solid var(--kant); color: var(--svak); }
   .merke.kampanje { background: var(--gul); color: #222; border-color: var(--gul); font-weight: 700; }
@@ -82,6 +83,16 @@
     .regnbue { margin-left: auto; margin-right: auto; }
     .fakta { justify-content: center; }
     .stor { font-size: 44px; }
+    .kreditt { position: static; margin-top: -8px; }
+    /* Tabellen blir kort på mobil */
+    table { min-width: 0; }
+    tr.hode { display: none; }
+    tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 12px 14px; border-bottom: 1px solid var(--kant); }
+    tr:last-child { border-bottom: 0; }
+    td { display: block; border: 0; padding: 4px 0; white-space: normal; }
+    td.tall { text-align: left; }
+    td:first-child { grid-column: 1 / -1; font-size: 18px; }
+    td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--svak); }
   }
 </style>
 </head>
@@ -170,15 +181,15 @@ function vis(d) {
     const euro = s.valuta === "EUR" ? `<span class="forpris" style="text-decoration:none">${s.pris_original.toLocaleString("nb-NO")} €</span>` : "";
     return `<tr class="${b === billigst ? "beste" : ""}">
       <td><span class="prikk" style="background:${b.farge}"></span><a href="${esc(b.url)}" target="_blank">${esc(b.navn)}</a><br>${merker}</td>
-      <td>${esc(b.type)}<br><span class="liten">${esc(b.sted)}</span></td>
-      <td class="tall">${s.forpris ? `<span class="forpris">${kr(s.forpris)}</span>` : ""}${kr(s.pris)}${euro}</td>
-      <td class="tall">${s.frakt == null ? `<span class="liten">Ukjent</span>` : s.frakt === 0 ? "Gratis" : kr(s.frakt)}</td>
-      <td class="tall total">${kr(s.total)}</td>
-      <td class="tall ${e < 0 ? "ned" : e > 0 ? "opp" : ""}">${e === 0 ? "±0 %" : (e > 0 ? "+" : "−") + Math.abs(e).toLocaleString("nb-NO") + " %"}<br><span class="liten">fra ${kr(b.forste.total)}</span></td>
-      <td>${esc(s.lager) || `<span class="liten">Ukjent</span>`}</td>
+      <td data-l="Type">${esc(b.type)}<br><span class="liten">${esc(b.sted)}</span></td>
+      <td class="tall" data-l="Pris">${s.forpris ? `<span class="forpris">${kr(s.forpris)}</span>` : ""}${kr(s.pris)}${euro}</td>
+      <td class="tall" data-l="Frakt">${s.frakt == null ? `<span class="liten">Ukjent</span>` : s.frakt === 0 ? "Gratis" : kr(s.frakt)}</td>
+      <td class="tall total" data-l="Total">${kr(s.total)}</td>
+      <td data-l="Siden start" class="tall ${e < 0 ? "ned" : e > 0 ? "opp" : ""}">${e === 0 ? "±0 %" : (e > 0 ? "+" : "−") + Math.abs(e).toLocaleString("nb-NO") + " %"}<br><span class="liten">fra ${kr(b.forste.total)}</span></td>
+      <td class="lager" data-l="Lager">${esc(s.lager) || `<span class="liten">Ukjent</span>`}</td>
     </tr>`;
   }).join("");
-  document.getElementById("tabell").innerHTML = `<tr><th>Butikk</th><th>Type</th><th class="tall">Pris</th>
+  document.getElementById("tabell").innerHTML = `<tr class="hode"><th>Butikk</th><th>Type</th><th class="tall">Pris</th>
     <th class="tall">Frakt</th><th class="tall">Total</th><th class="tall">Siden start</th><th>Lager</th></tr>` + rader;
 
   tegnGraf(butikker);
@@ -189,7 +200,7 @@ function vis(d) {
 }
 
 function tegnGraf(butikker) {
-  const B = 900, H = 340, v = 70, h = 20, o = 20, u = 40;
+  const smal = innerWidth < 640, B = smal ? 420 : 900, H = smal ? 300 : 340, v = smal ? 58 : 80, h = 14, o = 16, u = 36, fs = smal ? 13 : 12;
   const punkter = butikker.flatMap(b => b.historikk.map(p => ({ t: +new Date(p.dato), y: p.total })));
   if (!punkter.length) return;
   let t0 = Math.min(...punkter.map(p => p.t)), t1 = Math.max(...punkter.map(p => p.t));
@@ -203,11 +214,11 @@ function tegnGraf(butikker) {
   for (let i = 0; i <= 4; i++) {           // vannrette hjelpelinjer
     const y = y0 + (y1 - y0) * i / 4;
     svg += `<line x1="${v}" x2="${B - h}" y1="${Y(y)}" y2="${Y(y)}" stroke="#2c303a"/>
-            <text x="${v - 8}" y="${Y(y) + 4}" fill="#9aa1ad" font-size="12" text-anchor="end">${Math.round(y / 100) * 100 / 1000} k</text>`;
+            <text x="${v - 8}" y="${Y(y) + 4}" fill="#9aa1ad" font-size="${fs}" text-anchor="end">${(Math.round(y / 100) * 100).toLocaleString("nb-NO")}</text>`;
   }
   const dager = [...new Set(punkter.map(p => p.t))].sort();
-  const hvert = Math.ceil(dager.length / 8);
-  dager.forEach((t, i) => { if (i % hvert === 0) svg += `<text x="${X(t)}" y="${H - 14}" fill="#9aa1ad" font-size="12" text-anchor="middle">${dato(t)}</text>`; });
+  const hvert = Math.ceil(dager.length / (smal ? 4 : 8));
+  dager.forEach((t, i) => { if (i % hvert === 0) svg += `<text x="${X(t)}" y="${H - 14}" fill="#9aa1ad" font-size="${fs}" text-anchor="${X(t) > B - 50 ? "end" : "middle"}">${dato(t)}</text>`; });
   butikker.forEach(b => {
     const p = b.historikk.map(p => [X(+new Date(p.dato)), Y(p.total)]);
     const grense = b.forste.total * 0.9;  // 10 %-grensen for butikken
