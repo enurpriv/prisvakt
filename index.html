@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisvakt – Bambu Lab P3C</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#14161b">
+<style>
+  :root {
+    --bg: #14161b; --kort: #1d2027; --kant: #2c303a; --tekst: #eef0f4; --svak: #9aa1ad;
+    --gronn: #3ecf8e; --rod: #ff4d5e; --gul: #ffc542;
+    --f1: #c86bff; --f2: #3fb8ff; --f3: #3ecf8e; --f4: #ff9f43;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tekst);
+         font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .ramme { max-width: 980px; margin: 0 auto; padding: 16px; }
+  a { color: var(--f2); }
+
+  /* Toppen med bildet */
+  .topp { display: grid; grid-template-columns: minmax(180px, 320px) 1fr; gap: 24px; align-items: center;
+          background: linear-gradient(135deg, #262a33 0%, #1a1c22 60%); border: 1px solid var(--kant);
+          border-radius: 20px; padding: 20px 24px; overflow: hidden; position: relative; }
+  .topp::after { content: ""; position: absolute; inset: auto -80px -120px auto; width: 320px; height: 320px;
+          background: radial-gradient(circle, rgba(200,107,255,.25), transparent 70%); pointer-events: none; }
+  .topp img { width: 100%; border-radius: 14px; display: block; }
+  .topp h1 { margin: 0; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--svak); font-weight: 600; }
+  .topp h2 { margin: 4px 0 14px; font-size: 30px; }
+  .stor { font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -.02em;
+          background: linear-gradient(90deg, #fff, #c9b6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .under { color: var(--svak); margin-top: 6px; }
+  .regnbue { height: 4px; border-radius: 4px; margin: 16px 0 12px; width: 180px;
+          background: linear-gradient(90deg, #ff4d5e, #ff9f43, #ffc542, #3ecf8e, #3fb8ff, #c86bff); }
+  .fakta { display: flex; gap: 18px; flex-wrap: wrap; color: var(--svak); font-size: 14px; }
+  .fakta b { color: var(--tekst); }
+  .kreditt { position: absolute; left: 30px; bottom: 6px; font-size: 11px; color: #6c7280; }
+
+  /* Varsler */
+  .varsel { margin-top: 16px; border-radius: 16px; padding: 16px 20px; font-size: 18px; font-weight: 700;
+            background: var(--rod); color: #fff; box-shadow: 0 0 0 4px rgba(255,77,94,.25); animation: puls 2s infinite; }
+  .varsel small { display: block; font-weight: 400; font-size: 15px; margin-top: 4px; }
+  .varsel a { color: #fff; }
+  @keyframes puls { 50% { box-shadow: 0 0 0 10px rgba(255,77,94,.08); } }
+  .ny { margin-top: 16px; border-radius: 16px; padding: 14px 20px; background: #233a2f; border: 1px solid var(--gronn); }
+
+  h3 { margin: 28px 0 10px; font-size: 20px; }
+  .boks { background: var(--kort); border: 1px solid var(--kant); border-radius: 16px; padding: 6px 0; overflow-x: auto; }
+
+  /* Tabell */
+  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--kant); white-space: nowrap; }
+  td.lager { white-space: normal; min-width: 120px; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--svak); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.tall { text-align: right; font-variant-numeric: tabular-nums; }
+  th.tall { text-align: right; }
+  .total { font-weight: 800; font-size: 18px; }
+  .beste { background: rgba(62,207,142,.08); }
+  .prikk { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .merke { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin: 2px 4px 2px 0; border: 1px solid var(--kant); color: var(--svak); }
+  .merke.kampanje { background: var(--gul); color: #222; border-color: var(--gul); font-weight: 700; }
+  .merke.billigst { background: var(--gronn); color: #062; border-color: var(--gronn); font-weight: 700; }
+  .merke.feil { border-color: var(--rod); color: var(--rod); }
+  .ned { color: var(--gronn); font-weight: 700; } .opp { color: var(--rod); font-weight: 700; }
+  .forpris { color: var(--svak); text-decoration: line-through; font-size: 13px; display: block; }
+
+  /* Graf */
+  .graf { padding: 14px 10px 6px; }
+  .graf svg { width: 100%; height: auto; display: block; }
+  .forklaring { display: flex; gap: 16px; flex-wrap: wrap; padding: 4px 16px 12px; font-size: 14px; color: var(--svak); }
+
+  .liten { color: var(--svak); font-size: 14px; }
+  .vakt { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .vakt a { display: block; padding: 12px 16px; border-bottom: 1px solid var(--kant); color: var(--tekst); text-decoration: none; }
+  .vakt a:hover { background: #252932; }
+  .status { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-top: 4px; }
+  .status.ikke { background: #2c303a; color: var(--svak); }
+  .status.kan-ikke { background: rgba(255,159,67,.15); color: var(--f4); }
+  .status.funnet { background: var(--gronn); color: #062; font-weight: 700; }
+  .kal { padding: 14px 18px; }
+  code { background: #0e1014; padding: 2px 6px; border-radius: 6px; font-size: 13px; word-break: break-all; }
+  footer { margin: 30px 0 10px; color: #6c7280; font-size: 13px; }
+
+  @media (max-width: 640px) {
+    .topp { grid-template-columns: 1fr; text-align: center; }
+    .topp img { max-width: 260px; margin: 0 auto; }
+    .regnbue { margin-left: auto; margin-right: auto; }
+    .fakta { justify-content: center; }
+    .stor { font-size: 44px; }
+    .kreditt { position: static; margin-top: -8px; }
+    /* Tabellen blir kort på mobil */
+    table { min-width: 0; }
+    tr.hode { display: none; }
+    tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 12px 14px; border-bottom: 1px solid var(--kant); }
+    tr:last-child { border-bottom: 0; }
+    td { display: block; border: 0; padding: 4px 0; white-space: normal; }
+    td.tall { text-align: left; }
+    td:first-child { grid-column: 1 / -1; font-size: 18px; }
+    td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--svak); }
+  }
+</style>
+</head>
+<body>
+<div class="ramme">
+
+  <section class="topp">
+    <img src="p3c.jpg" alt="Bambu Lab P3C med kolibri skrevet ut i mange farger">
+    <div>
+      <h1>Prisvakt</h1>
+      <h2>Bambu Lab P3C</h2>
+      <div class="stor" id="laveste">…</div>
+      <div class="under" id="lavesteHvor">Henter priser …</div>
+      <div class="regnbue"></div>
+      <div class="fakta" id="fakta"></div>
+    </div>
+    <div class="kreditt">Bilde: Bambu Lab</div>
+  </section>
+
+  <div id="varsler"></div>
+  <div id="nye"></div>
+
+  <h3>Dagens priser</h3>
+  <div class="boks"><table id="tabell"></table></div>
+  <p class="liten">Total = pris + frakt. «Ukjent frakt» betyr at butikken først viser frakten i kassen, og da regnes totalen uten frakt.
+     Varsel kommer når totalen er mer enn 10 % lavere enn den første prisen vi fant i samme butikk.</p>
+
+  <h3>Totalpris over tid</h3>
+  <div class="boks graf"><div id="graf"></div><div class="forklaring" id="forklaring"></div></div>
+
+  <h3>Butikker vi holder øye med</h3>
+  <div class="boks"><div class="vakt" id="vakt"></div></div>
+  <p class="liten">Disse butikkene har ikke P3C ennå. Programmet søker hos dem hver gang det kjører, og sier fra når den dukker opp.</p>
+
+  <h3>Varsler i Google Kalender</h3>
+  <div class="boks kal">
+    Varslene legges i kalenderen «Prisvakt» som heldagshendelser, med lenke til butikken.
+    Abonner én gang i Google Kalender (Andre kalendere → + → Fra URL) med denne adressen:<br><br>
+    <code id="kalUrl"></code><br><br>
+    <span class="liten">Gi deretter kalenderen rød farge (de tre prikkene ved kalendernavnet → velg rødt), så blir alle varsler røde.</span>
+  </div>
+
+  <footer id="bunn"></footer>
+</div>
+
+<script>
+const FARGER = ["var(--f1)", "var(--f2)", "var(--f3)", "var(--f4)", "#ff6b9d", "#9be15d"];
+const kr = n => n == null ? "–" : Math.round(n).toLocaleString("nb-NO") + " kr";
+const dato = d => new Date(d).toLocaleDateString("nb-NO", { day: "numeric", month: "short" });
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+fetch("data/priser.json?" + Date.now()).then(r => r.json()).then(vis).catch(() => {
+  document.getElementById("lavesteHvor").textContent = "Ingen priser ennå – første kjøring kommer snart.";
+});
+
+function vis(d) {
+  const butikker = Object.entries(d.butikker).map(([id, b], i) => ({ id, farge: FARGER[i % FARGER.length], ...b }))
+    .filter(b => b.siste && b.siste.total != null);
+  const billigst = butikker.reduce((a, b) => (!a || b.siste.total < a.siste.total ? b : a), null);
+
+  // Toppen
+  if (billigst) {
+    document.getElementById("laveste").textContent = kr(billigst.siste.total);
+    document.getElementById("lavesteHvor").innerHTML = `laveste totalpris akkurat nå, hos <b>${esc(billigst.navn)}</b>`;
+  }
+  const sist = new Date(d.oppdatert);
+  document.getElementById("fakta").innerHTML =
+    `<span>Sjekket <b>${sist.toLocaleDateString("nb-NO", { weekday: "long", day: "numeric", month: "long" })} kl. ${sist.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })}</b></span>
+     <span><b>${butikker.length}</b> butikker</span>
+     <span>1 € = <b>${d.euro.kurs.toLocaleString("nb-NO", { maximumFractionDigits: 3 })} kr</b> (Norges Bank)</span>`;
+
+  // Røde varsler
+  document.getElementById("varsler").innerHTML = butikker.filter(b => b.varsel_aktivt).map(b =>
+    `<div class="varsel">🔻 PRISFALL: ${esc(b.navn)} er ${Math.abs(Math.round(b.endring_prosent))} % billigere enn da vi startet!
+       <small>Nå ${kr(b.siste.total)} (første pris ${kr(b.forste.total)}). <a href="${esc(b.url)}" target="_blank">Gå til butikken →</a></small></div>`).join("");
+
+  // Nye butikker
+  const nye = Object.entries(d.nye_butikker || {}).filter(([, v]) => v.status === "funnet");
+  document.getElementById("nye").innerHTML = nye.length ? `<div class="ny">🆕 P3C ser ut til å ha dukket opp hos
+     ${nye.map(([n, v]) => `<a href="${esc(v.sok)}" target="_blank">${esc(n)}</a>`).join(", ")}. Si fra til Claude, så legges butikken til i overvåkingen.</div>` : "";
+
+  // Tabell
+  const rader = butikker.sort((a, b) => a.siste.total - b.siste.total).map(b => {
+    const s = b.siste, e = b.endring_prosent || 0;
+    const merker = [
+      b === billigst ? `<span class="merke billigst">Billigst</span>` : "",
+      s.kampanje ? `<span class="merke kampanje">Kampanje</span>` : "",
+      s.feil ? `<span class="merke feil" title="${esc(s.feil)}">${s.kilde === "manuelt registrert pris" ? "Manuell pris" : "Kunne ikke lese"}</span>` : "",
+    ].join("");
+    const euro = s.valuta === "EUR" ? `<span class="forpris" style="text-decoration:none">${s.pris_original.toLocaleString("nb-NO")} €</span>` : "";
+    return `<tr class="${b === billigst ? "beste" : ""}">
+      <td><span class="prikk" style="background:${b.farge}"></span><a href="${esc(b.url)}" target="_blank">${esc(b.navn)}</a><br>${merker}</td>
+      <td data-l="Type">${esc(b.type)}<br><span class="liten">${esc(b.sted)}</span></td>
+      <td class="tall" data-l="Pris">${s.forpris ? `<span class="forpris">${kr(s.forpris)}</span>` : ""}${kr(s.pris)}${euro}</td>
+      <td class="tall" data-l="Frakt">${s.frakt == null ? `<span class="liten">Ukjent</span>` : s.frakt === 0 ? "Gratis" : kr(s.frakt)}</td>
+      <td class="tall total" data-l="Total">${kr(s.total)}</td>
+      <td data-l="Siden start" class="tall ${e < 0 ? "ned" : e > 0 ? "opp" : ""}">${e === 0 ? "±0 %" : (e > 0 ? "+" : "−") + Math.abs(e).toLocaleString("nb-NO") + " %"}<br><span class="liten">fra ${kr(b.forste.total)}</span></td>
+      <td class="lager" data-l="Lager">${esc(s.lager) || `<span class="liten">Ukjent</span>`}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("tabell").innerHTML = `<tr class="hode"><th>Butikk</th><th>Type</th><th class="tall">Pris</th>
+    <th class="tall">Frakt</th><th class="tall">Total</th><th class="tall">Siden start</th><th>Lager</th></tr>` + rader;
+
+  document.getElementById("vakt").innerHTML = Object.entries(d.nye_butikker || {}).map(([n, v]) => {
+    const [kl, tekst] = v.status === "funnet" ? ["funnet", "Funnet!"] :
+      v.status === "ikke funnet" ? ["ikke", "Ikke inne ennå"] : ["kan-ikke", "Kan ikke sjekkes automatisk"];
+    return `<a href="${esc(v.sok)}" target="_blank" title="${esc(v.status)}"><b>${esc(n)}</b><br><span class="status ${kl}">${tekst}</span></a>`;
+  }).join("");
+  tegnGraf(butikker);
+  const url = new URL("prisvakt.ics", location.href).href;
+  document.getElementById("kalUrl").textContent = url;
+  document.getElementById("bunn").innerHTML = `Prisene sjekkes automatisk mandag, onsdag og fredag kl. 22.
+    Del av <a href="https://enurpriv.github.io">Runes programsamling</a>. Bilde: Bambu Lab.`;
+}
+
+function tegnGraf(butikker) {
+  const smal = innerWidth < 640, B = smal ? 420 : 900, H = smal ? 300 : 340, v = smal ? 58 : 80, h = 14, o = 16, u = 36, fs = smal ? 13 : 12;
+  const punkter = butikker.flatMap(b => b.historikk.map(p => ({ t: +new Date(p.dato), y: p.total })));
+  if (!punkter.length) return;
+  let t0 = Math.min(...punkter.map(p => p.t)), t1 = Math.max(...punkter.map(p => p.t));
+  if (t0 === t1) { t0 -= 3 * 864e5; t1 += 3 * 864e5; }
+  let y0 = Math.min(...punkter.map(p => p.y)), y1 = Math.max(...punkter.map(p => p.y));
+  const luft = Math.max((y1 - y0) * 0.15, 500); y0 -= luft; y1 += luft;
+  const X = t => v + (t - t0) / (t1 - t0) * (B - v - h);
+  const Y = y => o + (y1 - y) / (y1 - y0) * (H - o - u);
+
+  let svg = `<svg viewBox="0 0 ${B} ${H}" role="img" aria-label="Totalpris over tid per butikk">`;
+  for (let i = 0; i <= 4; i++) {           // vannrette hjelpelinjer
+    const y = y0 + (y1 - y0) * i / 4;
+    svg += `<line x1="${v}" x2="${B - h}" y1="${Y(y)}" y2="${Y(y)}" stroke="#2c303a"/>
+            <text x="${v - 8}" y="${Y(y) + 4}" fill="#9aa1ad" font-size="${fs}" text-anchor="end">${(Math.round(y / 100) * 100).toLocaleString("nb-NO")}</text>`;
+  }
+  const dager = [...new Set(punkter.map(p => p.t))].sort();
+  const hvert = Math.ceil(dager.length / (smal ? 4 : 8));
+  dager.forEach((t, i) => { if (i % hvert === 0) svg += `<text x="${X(t)}" y="${H - 14}" fill="#9aa1ad" font-size="${fs}" text-anchor="${X(t) > B - 50 ? "end" : "middle"}">${dato(t)}</text>`; });
+  butikker.forEach(b => {
+    const p = b.historikk.map(p => [X(+new Date(p.dato)), Y(p.total)]);
+    const grense = b.forste.total * 0.9;  // 10 %-grensen for butikken
+    svg += `<line x1="${v}" x2="${B - h}" y1="${Y(grense)}" y2="${Y(grense)}" stroke="${b.farge}" stroke-dasharray="3 6" opacity=".35"/>`;
+    svg += `<polyline points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke="${b.farge}" stroke-width="3" stroke-linejoin="round"/>`;
+    p.forEach(([x, y]) => svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="${b.farge}" stroke="#1d2027" stroke-width="2"/>`);
+  });
+  document.getElementById("graf").innerHTML = svg + "</svg>";
+  document.getElementById("forklaring").innerHTML = butikker.map(b =>
+    `<span><span class="prikk" style="background:${b.farge}"></span>${esc(b.navn)}</span>`).join("") +
+    `<span>Stiplet linje = 10 %-grensen</span>`;
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
