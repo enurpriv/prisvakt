@@ -1,11 +1,13 @@
-# Henter P3C-prisene mandag, onsdag og fredag kl. 22 norsk tid.
-# GitHub regner i UTC, så jobben startes både kl. 20 og 21 UTC,
-# og programmet kjører bare den gangen klokka er 22 i Oslo (sommer- og vintertid).
+# Henter P3C-prisene mandag, onsdag og fredag ved første mulighet etter kl. 22 norsk tid.
+# GitHub regner i UTC og kan være flere timer forsinket. Derfor startes jobben flere
+# ganger (litt etter hel time, da er det mindre kø), også morgenen etter som reserve.
+# Programmet henter bare første gang etter kl. 22 – de andre gangene hopper det over.
 name: Hent priser
 on:
   schedule:
-    - cron: "0 20 * * 1,3,5"
-    - cron: "0 21 * * 1,3,5"
+    - cron: "17 20 * * 1,3,5"   # 21:17 vintertid / 22:17 sommertid
+    - cron: "17 21 * * 1,3,5"   # 22:17 vintertid / 23:17 sommertid
+    - cron: "17 4 * * 2,4,6"    # reserve morgenen etter (05:17 / 06:17)
   push:
     paths: ["hent_priser.py", "butikker.json", ".github/workflows/hent-priser.yml"]
   workflow_dispatch:       # gjør det mulig å trykke «Run workflow» selv
