@@ -8,6 +8,13 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-17",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -19,7 +26,7 @@
    "siste": {
     "pris": 13253,
     "forpris": 15185,
-    "lager": "På lager fra og med 13. januar",
+    "lager": "På lager fra og med 29. desember",
     "kilde": "nettsiden",
     "feil": null,
     "valuta": "NOK",
@@ -27,7 +34,7 @@
     "kampanje": true,
     "frakt": 0,
     "total": 13253,
-    "dato": "2026-12-15"
+    "dato": "2026-12-17"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -43,6 +50,13 @@
    "historikk": [
     {
      "dato": "2026-12-15",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
+    },
+    {
+     "dato": "2026-12-17",
      "pris": 14490,
      "frakt": null,
      "total": 14490,
@@ -66,7 +80,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-15"
+    "dato": "2026-12-17"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -82,6 +96,13 @@
    "historikk": [
     {
      "dato": "2026-12-15",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
+    },
+    {
+     "dato": "2026-12-17",
      "pris": 14490,
      "frakt": null,
      "total": 14490,
@@ -105,7 +126,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-15"
+    "dato": "2026-12-17"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -125,6 +146,13 @@
      "frakt": 0,
      "total": 12461,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-17",
+     "pris": 12451,
+     "frakt": 0,
+     "total": 12451,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -134,7 +162,7 @@
    "valuta": "EUR",
    "frakt_tekst": "Gratis frakt til Norge over 119 €",
    "siste": {
-    "pris": 12461,
+    "pris": 12451,
     "forpris": null,
     "lager": null,
     "kilde": "manuelt registrert pris",
@@ -143,8 +171,8 @@
     "pris_original": 1149,
     "kampanje": false,
     "frakt": 0,
-    "total": 12461,
-    "dato": "2026-12-15"
+    "total": 12451,
+    "dato": "2026-12-17"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -153,15 +181,15 @@
     "total": 12461,
     "kampanje": false
    },
-   "endring_prosent": -0.0,
+   "endring_prosent": -0.1,
    "varsel_aktivt": false
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-15T18:24+01:00",
+ "oppdatert": "2026-12-17T09:21+01:00",
  "euro": {
-  "kurs": 10.845,
-  "dato": "2026-12-15"
+  "kurs": 10.8365,
+  "dato": "2026-12-16"
  },
  "nye_butikker": {
   "Komplett": {
