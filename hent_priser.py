@@ -1,7 +1,7 @@
 """Prisvakt for Bambu Lab P3C.
 
-Kjøres automatisk av GitHub mandag, onsdag og fredag kl. 22 norsk tid
-(se .github/workflows/hent-priser.yml). For hver butikk i butikker.json:
+Kjøres automatisk av GitHub mandag, onsdag og fredag ved første mulighet etter
+kl. 22 norsk tid (se .github/workflows/hent-priser.yml). For hver butikk i butikker.json:
   1. leser prisen, førprisen (kampanje) og lagerstatus fra butikkens nettside
   2. regner euro om til kroner med dagens kurs fra Norges Bank
   3. lagrer alt i data/priser.json (nettsiden leser denne filen)
@@ -185,16 +185,35 @@ def lag_ics(varsler):
 
 # ---------- Hovedprogram ----------
 
+KJØREDAGER = (0, 2, 4)  # mandag, onsdag, fredag
+
+
+def siste_kjøretid(nå):
+    """Siste mandag/onsdag/fredag kl. 22 norsk tid som har vært (eller er nå)."""
+    dag = nå.date()
+    while True:
+        tid = datetime.datetime.combine(dag, datetime.time(22), OSLO)
+        if dag.weekday() in KJØREDAGER and tid <= nå:
+            return tid
+        dag -= datetime.timedelta(days=1)
+
+
 def main():
     nå = datetime.datetime.now(OSLO)
-    # GitHub starter jobben både kl. 20 og 21 UTC; bare den som er kl. 22 norsk tid skal kjøre
-    if "--planlagt" in sys.argv and nå.hour != 22:
-        print(f"Klokka er {nå:%H:%M} i Oslo, ikke 22 – hopper over."); return
-    oppsett = json.loads((MAPPE / "butikker.json").read_text(encoding="utf-8"))
     data = json.loads(DATAFIL.read_text(encoding="utf-8")) if DATAFIL.exists() else \
         {"butikker": {}, "varsler": []}
-    kurs, kursdato = euro_kurs()
     dato = nå.date().isoformat()
+    if "--planlagt" in sys.argv:
+        # GitHub starter jobben flere ganger og kan være timer forsinket. Vi henter
+        # ved første mulighet etter kl. 22 – men bare én gang per kjørekveld.
+        kveld = siste_kjøretid(nå)
+        sist = data.get("oppdatert")
+        if sist and datetime.datetime.fromisoformat(sist) >= kveld:
+            print(f"Klokka er {nå:%H:%M} i Oslo. Prisene for {kveld:%d.%m} er hentet – hopper over.")
+            return
+        dato = kveld.date().isoformat()  # en forsinket kjøring hører til kvelden den skulle gått
+    oppsett = json.loads((MAPPE / "butikker.json").read_text(encoding="utf-8"))
+    kurs, kursdato = euro_kurs()
     data.update(oppdatert=nå.isoformat(timespec="minutes"),
                 euro={"kurs": round(kurs, 4), "dato": kursdato})
 
@@ -223,7 +242,7 @@ def main():
         if fall > GRENSE and (not tidligere or tidligere[-1]["total"] != rad["total"]):
             data["varsler"].append({
                 "id": f"{b['id']}-{dato}", "butikk_id": b["id"], "butikk": b["navn"],
-                "dato": dato, "kalenderdato": (nå.date() + datetime.timedelta(days=1)).isoformat(),
+                "dato": dato, "kalenderdato": (datetime.date.fromisoformat(dato) + datetime.timedelta(days=1)).isoformat(),
                 "total": rad["total"], "forste": forste, "fall": round(fall), "url": b["url"]})
 
     data["nye_butikker"] = let_etter_nye(oppsett.get("lete_etter_nye", {}),
