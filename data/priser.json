@@ -15,6 +15,13 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-18",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -34,7 +41,7 @@
     "kampanje": true,
     "frakt": 0,
     "total": 13253,
-    "dato": "2026-12-17"
+    "dato": "2026-12-18"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -61,6 +68,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-18",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -80,7 +94,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-17"
+    "dato": "2026-12-18"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -107,6 +121,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-18",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -126,7 +147,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-17"
+    "dato": "2026-12-18"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -153,6 +174,13 @@
      "frakt": 0,
      "total": 12451,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-18",
+     "pris": 12294,
+     "frakt": 0,
+     "total": 12294,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -162,7 +190,7 @@
    "valuta": "EUR",
    "frakt_tekst": "Gratis frakt til Norge over 119 €",
    "siste": {
-    "pris": 12451,
+    "pris": 12294,
     "forpris": null,
     "lager": null,
     "kilde": "manuelt registrert pris",
@@ -171,8 +199,8 @@
     "pris_original": 1149,
     "kampanje": false,
     "frakt": 0,
-    "total": 12451,
-    "dato": "2026-12-17"
+    "total": 12294,
+    "dato": "2026-12-18"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -181,19 +209,19 @@
     "total": 12461,
     "kampanje": false
    },
-   "endring_prosent": -0.1,
+   "endring_prosent": -1.3,
    "varsel_aktivt": false
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-17T13:56+01:00",
+ "oppdatert": "2026-12-19T00:43+01:00",
  "euro": {
-  "kurs": 10.8365,
-  "dato": "2026-12-16"
+  "kurs": 10.7,
+  "dato": "2026-12-18"
  },
  "nye_butikker": {
   "Komplett": {
-   "status": "ikke funnet",
+   "status": "kunne ikke sjekke (The read operation timed out)",
    "sok": "https://www.komplett.no/search?q=bambu%20p3c"
   },
   "Elkjøp": {
