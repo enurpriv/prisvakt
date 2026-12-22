@@ -29,6 +29,13 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-22",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -48,7 +55,7 @@
     "kampanje": true,
     "frakt": 0,
     "total": 13253,
-    "dato": "2026-12-21"
+    "dato": "2026-12-22"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -58,7 +65,21 @@
     "kampanje": true
    },
    "endring_prosent": -0.0,
-   "varsel_aktivt": false
+   "varsel_aktivt": false,
+   "historikk7": [],
+   "sju": {
+    "verktoy_pris": null,
+    "verktoy_lager": null,
+    "verktoy_url": null,
+    "verktoy_status": "Selges ikke her ennå",
+    "vei_a": null,
+    "pakke_navn": null,
+    "pakke_pris": null,
+    "pakke_kilde": null,
+    "vei_b": null,
+    "beste": null,
+    "beste_vei": null
+   }
   },
   "polyalkemi": {
    "historikk": [
@@ -89,6 +110,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-22",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -108,7 +136,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-21"
+    "dato": "2026-12-22"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -118,7 +146,34 @@
     "kampanje": false
    },
    "endring_prosent": -0.0,
-   "varsel_aktivt": false
+   "varsel_aktivt": false,
+   "historikk7": [
+    {
+     "dato": "2026-12-22",
+     "total": 17086,
+     "vei": "A"
+    }
+   ],
+   "sju": {
+    "verktoy_pris": 1298,
+    "verktoy_lager": "Ikke på lager",
+    "verktoy_url": "https://polyalkemi.no/bambu-lab/fah087/bambu-lab-p3c-printtool-0-dot-4mm",
+    "verktoy_status": "I salg",
+    "vei_a": 17086,
+    "pakke_navn": null,
+    "pakke_pris": null,
+    "pakke_kilde": null,
+    "vei_b": null,
+    "beste": 17086,
+    "beste_vei": "A",
+    "forste": {
+     "dato": "2026-12-22",
+     "total": 17086,
+     "vei": "A"
+    },
+    "endring_prosent": -0.0,
+    "varsel_aktivt": false
+   }
   },
   "elefun": {
    "historikk": [
@@ -149,6 +204,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-22",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -168,7 +230,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-21"
+    "dato": "2026-12-22"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -178,7 +240,21 @@
     "kampanje": false
    },
    "endring_prosent": -0.0,
-   "varsel_aktivt": false
+   "varsel_aktivt": false,
+   "historikk7": [],
+   "sju": {
+    "verktoy_pris": null,
+    "verktoy_lager": null,
+    "verktoy_url": null,
+    "verktoy_status": "Selges ikke her ennå",
+    "vei_a": null,
+    "pakke_navn": null,
+    "pakke_pris": null,
+    "pakke_kilde": null,
+    "vei_b": null,
+    "beste": null,
+    "beste_vei": null
+   }
   },
   "bambu_eu": {
    "historikk": [
@@ -209,6 +285,13 @@
      "frakt": 0,
      "total": 12241,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-22",
+     "pris": 12241,
+     "frakt": 0,
+     "total": 12241,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -228,7 +311,7 @@
     "kampanje": false,
     "frakt": 0,
     "total": 12241,
-    "dato": "2026-12-21"
+    "dato": "2026-12-22"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -238,11 +321,39 @@
     "kampanje": false
    },
    "endring_prosent": -1.8,
-   "varsel_aktivt": false
+   "varsel_aktivt": false,
+   "historikk7": [
+    {
+     "dato": "2026-12-22",
+     "total": 13839,
+     "vei": "B"
+    }
+   ],
+   "sju": {
+    "verktoy_pris": null,
+    "verktoy_lager": null,
+    "verktoy_url": null,
+    "verktoy_status": "Selges ikke her ennå",
+    "vei_a": null,
+    "pakke_navn": "Multi-Colorist Combo",
+    "pakke_pris": 13839,
+    "pakke_kilde": "manuelt registrert pris",
+    "vei_b": 13839,
+    "pakke_original": 1299,
+    "beste": 13839,
+    "beste_vei": "B",
+    "forste": {
+     "dato": "2026-12-22",
+     "total": 13839,
+     "vei": "B"
+    },
+    "endring_prosent": -0.0,
+    "varsel_aktivt": false
+   }
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-22T03:10+01:00",
+ "oppdatert": "2026-12-22T09:58+01:00",
  "euro": {
   "kurs": 10.6535,
   "dato": "2026-12-21"
@@ -279,6 +390,10 @@
   "Dustin Home": {
    "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
    "sok": "https://www.dustinhome.no/search/bambu%20p3c"
+  },
+  "CS Megastore": {
+   "status": "ikke funnet",
+   "sok": "https://www.csmegastore.no/l/0/s?sq=bambu+p3c"
   }
  }
 }
