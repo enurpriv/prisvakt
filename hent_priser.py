@@ -132,6 +132,68 @@ def sjekk_butikk(b, kurs):
     return rad
 
 
+VERKTØY_LENKE = r"(?i)p3c[^\"]*printtool[^\"]*0-?(?:dot-)?4"   # «P3C PrintTool 0,4 mm», ikke 2,85 mm
+
+
+def sjekk_sju(b, rad, kurs):
+    """Pris for P3C med 7 verktøy hos én butikk, på to måter:
+    A: grunnpakken + 2 løse «P3C PrintTool 0,4 mm / 1,75 mm»
+    B: en ferdig pakke med 7 verktøy (Multi-Colorist Combo)."""
+    faktor = kurs if b.get("valuta") == "EUR" else 1
+    frakt = b.get("frakt") or 0
+    sju = {"verktoy_pris": None, "verktoy_lager": None, "verktoy_url": b.get("verktoy_url"),
+           "verktoy_status": "Selges ikke her ennå", "vei_a": None,
+           "pakke_navn": b.get("pakke7_navn"), "pakke_pris": None, "pakke_kilde": None, "vei_b": None}
+    if b.get("verktoy_url"):
+        try:
+            _, side = hent_side(b["verktoy_url"])
+            pris, _, lager = LESERE[b["id"]](side)
+            if not pris:
+                raise ValueError("fant ingen pris")
+            sju.update(verktoy_pris=round(pris * faktor), verktoy_lager=lager, verktoy_status="I salg")
+        except Exception as e:
+            sju["verktoy_status"] = f"Kunne ikke lese verktøy-siden ({e})"
+    elif b.get("verktoy_sok"):
+        try:
+            _, side = hent_side(b["verktoy_sok"])
+            lenker = [l for l in re.findall(r'href="([^"]+)"', side)
+                      if re.search(VERKTØY_LENKE, l) and not re.search(r"(?i)2-?(dot-)?85|base|fan", l)]
+            if lenker:
+                sju["verktoy_status"] = "Har dukket opp – si fra til Claude"
+        except Exception:
+            pass
+    if b.get("pakke7_manuell_pris"):
+        sju.update(pakke_pris=round(b["pakke7_manuell_pris"] * faktor), pakke_kilde="manuelt registrert pris")
+    if rad.get("pris") is not None and sju["verktoy_pris"]:
+        sju["vei_a"] = rad["pris"] + 2 * sju["verktoy_pris"] + frakt
+    if sju["pakke_pris"]:
+        sju["vei_b"] = sju["pakke_pris"] + frakt
+    veier = [v for v in (sju["vei_a"], sju["vei_b"]) if v]
+    sju["beste"] = min(veier) if veier else None
+    sju["beste_vei"] = None if not veier else ("A" if sju["beste"] == sju["vei_a"] else "B")
+    return sju
+
+
+def lagre_punkt(hist, punkt):
+    """Legger til dagens punkt i historikken (erstatter hvis samme dato)."""
+    if hist and hist[-1]["dato"] == punkt["dato"]:
+        hist[-1] = punkt
+    else:
+        hist.append(punkt)
+
+
+def kanskje_varsle(data, butikk_id, navn, url, dato, total, forste, variant=None):
+    """Nytt varsel når prisen er mer enn 10 % under første pris, og ikke allerede varslet til denne prisen."""
+    fall = round((forste - total) / forste * 100, 1)
+    tidligere = [v for v in data["varsler"] if v["butikk_id"] == butikk_id]
+    if fall > GRENSE and (not tidligere or tidligere[-1]["total"] != total):
+        data["varsler"].append({
+            "id": f"{butikk_id}-{dato}", "butikk_id": butikk_id, "butikk": navn, "variant": variant,
+            "dato": dato, "kalenderdato": (datetime.date.fromisoformat(dato) + datetime.timedelta(days=1)).isoformat(),
+            "total": total, "forste": forste, "fall": round(fall), "url": url})
+    return fall
+
+
 def let_etter_nye(kandidater, kjente):
     """Ser etter P3C i søket hos andre norske butikker."""
     funn = {}
@@ -164,7 +226,7 @@ def lag_ics(varsler):
         return t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
     for v in varsler:
         dag = datetime.date.fromisoformat(v["kalenderdato"])
-        tittel = f"🔻 P3C {v['fall']} % billigere hos {v['butikk']}: {v['total']:,} kr".replace(",", " ")
+        tittel = f"🔻 P3C{' med 7 verktøy' if v.get('variant') else ''} {v['fall']} % billigere hos {v['butikk']}: {v['total']:,} kr".replace(",", " ")
         beskrivelse = (f"{v['butikk']}: {v['total']:,} kr (første pris {v['forste']:,} kr).\n"
                        f"Butikk: {v['url']}\nPrisvakt: {NETTSIDE}").replace(",", " ")
         linjer += ["BEGIN:VEVENT", f"UID:{v['id']}@prisvakt.enurpriv",
@@ -229,25 +291,23 @@ def main():
         print(f"{b['navn']}: {rad.get('total')} kr  {rad.get('lager') or ''} {rad.get('feil') or ''}")
         if rad["pris"] is None:
             continue
-        hist = lagret["historikk"]
-        punkt = {"dato": dato, "pris": rad["pris"], "frakt": rad["frakt"], "total": rad["total"],
-                 "kampanje": rad["kampanje"]}
-        if hist and hist[-1]["dato"] == dato:
-            hist[-1] = punkt
-        else:
-            hist.append(punkt)
-        forste = hist[0]["total"]
-        lagret["forste"] = hist[0]
-        fall = round((forste - rad["total"]) / forste * 100, 1)
+        lagre_punkt(lagret["historikk"], {"dato": dato, "pris": rad["pris"], "frakt": rad["frakt"],
+                                          "total": rad["total"], "kampanje": rad["kampanje"]})
+        lagret["forste"] = lagret["historikk"][0]
+        fall = kanskje_varsle(data, b["id"], b["navn"], b["url"], dato, rad["total"], lagret["forste"]["total"])
         lagret["endring_prosent"] = -fall
         lagret["varsel_aktivt"] = fall > GRENSE
-        # Nytt varsel når prisen er under grensen og ikke allerede varslet til denne prisen
-        tidligere = [v for v in data["varsler"] if v["butikk_id"] == b["id"]]
-        if fall > GRENSE and (not tidligere or tidligere[-1]["total"] != rad["total"]):
-            data["varsler"].append({
-                "id": f"{b['id']}-{dato}", "butikk_id": b["id"], "butikk": b["navn"],
-                "dato": dato, "kalenderdato": (datetime.date.fromisoformat(dato) + datetime.timedelta(days=1)).isoformat(),
-                "total": rad["total"], "forste": forste, "fall": round(fall), "url": b["url"]})
+
+        # Fliken «7 verktøy»
+        sju = sjekk_sju(b, rad, kurs)
+        print(f"   7 verktøy: A={sju['vei_a']} B={sju['vei_b']} ({sju['verktoy_status']})")
+        h7 = lagret.setdefault("historikk7", [])
+        if sju["beste"]:
+            lagre_punkt(h7, {"dato": dato, "total": sju["beste"], "vei": sju["beste_vei"]})
+            fall7 = kanskje_varsle(data, b["id"] + "-7", b["navn"], b.get("verktoy_url") or b["url"],
+                                   dato, sju["beste"], h7[0]["total"], variant="7 verktøy")
+            sju.update(forste=h7[0], endring_prosent=-fall7, varsel_aktivt=fall7 > GRENSE)
+        lagret["sju"] = sju
 
     data["nye_butikker"] = let_etter_nye(oppsett.get("lete_etter_nye", {}),
                                          {b["navn"] for b in oppsett["butikker"]})
