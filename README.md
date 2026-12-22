@@ -10,6 +10,8 @@ Følger prisen på 3D-printeren **Bambu Lab P3C** (grunnpakken med 5 verktøy) i
 - Graf over totalprisen siden starten
 - **Varsel** når totalen hos en butikk er mer enn 10 % lavere enn første pris der:
   rød stripe i appen og en rød heldagshendelse i Google Kalender med lenke til butikken
+- **Fliken «7 verktøy»:** pris for P3C med alle 7 verktøyplassene fylt, på to måter per butikk:
+  A = grunnpakken + 2 løse «P3C PrintTool 0,4 mm / 1,75 mm», B = ferdig Multi-Colorist Combo. Viser billigste, graf og samme 10 %-varsel
 - Ser etter P3C hos andre norske butikker og sier fra når den dukker opp
 - Bambu Labs EU-butikk oppgir euro; det regnes om med dagens kurs fra Norges Bank
 
@@ -31,7 +33,7 @@ Følger prisen på 3D-printeren **Bambu Lab P3C** (grunnpakken med 5 verktøy) i
 - Bambu Lab EU sender GitHubs servere (i USA) til den amerikanske butikken. Derfor brukes en manuelt registrert europris (`manuell_pris` i `butikker.json`) for den butikken.
 - Elefun viser ikke lagerstatus på en måte som kan leses sikkert. Frakt hos Polyalkemi og Elefun vises først i kassen.
 - Elkjøp, Proshop, Multicom og Dustin stenger for automatisk søk, så nye butikker der oppdages ikke automatisk.
-- Oppgradering til 7 verktøy er ikke med ennå.
+- Multi-Colorist Combo hos Bambu EU er en manuelt registrert pris (1 299 €), av samme grunn som grunnpakken der.
 
 ## Status
 Versjon 1, desember 2026. Bilde: Bambu Lab.

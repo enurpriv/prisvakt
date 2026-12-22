@@ -163,7 +163,8 @@ def sjekk_sju(b, rad, kurs):
         except Exception:
             pass
     if b.get("pakke7_manuell_pris"):
-        sju.update(pakke_pris=round(b["pakke7_manuell_pris"] * faktor), pakke_kilde="manuelt registrert pris")
+        sju.update(pakke_pris=round(b["pakke7_manuell_pris"] * faktor), pakke_original=b["pakke7_manuell_pris"],
+                   pakke_kilde="manuelt registrert pris")
     if rad.get("pris") is not None and sju["verktoy_pris"]:
         sju["vei_a"] = rad["pris"] + 2 * sju["verktoy_pris"] + frakt
     if sju["pakke_pris"]:

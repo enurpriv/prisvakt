@@ -73,6 +73,13 @@
   .forklaring { display: flex; gap: 16px; flex-wrap: wrap; padding: 4px 16px 12px; font-size: 14px; color: var(--svak); }
 
   .liten { color: var(--svak); font-size: 14px; }
+  .faner { display: flex; gap: 8px; margin: 22px 0 0; background: var(--kort); border: 1px solid var(--kant); border-radius: 14px; padding: 5px; }
+  .fane { flex: 1; border: 0; border-radius: 10px; padding: 10px 12px; background: transparent; color: var(--svak);
+          font: inherit; font-weight: 700; cursor: pointer; }
+  .fane span { display: block; font-size: 12px; font-weight: 400; }
+  .fane.aktiv { background: linear-gradient(135deg, #3a2f52, #2a3550); color: var(--tekst); box-shadow: inset 0 0 0 1px #5a4a80; }
+  .vei { font-size: 13px; color: var(--svak); }
+  .vei b { color: var(--tekst); font-size: 15px; }
   .vakt { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   .vakt a { display: block; padding: 12px 16px; border-bottom: 1px solid var(--kant); color: var(--tekst); text-decoration: none; }
   .vakt a:hover { background: #252932; }
@@ -122,6 +129,12 @@
   <div id="varsler"></div>
   <div id="nye"></div>
 
+  <div class="faner" role="tablist">
+    <button class="fane aktiv" data-fane="5" role="tab">Grunnpakke <span>5 verktøy</span></button>
+    <button class="fane" data-fane="7" role="tab">Fullt utstyrt <span>7 verktøy</span></button>
+  </div>
+
+  <div id="fane5">
   <h3>Dagens priser</h3>
   <div class="boks"><table id="tabell"></table></div>
   <p class="liten">Total = pris + frakt. «Ukjent frakt» betyr at butikken først viser frakten i kassen, og da regnes totalen uten frakt.
@@ -129,6 +142,17 @@
 
   <h3>Totalpris over tid</h3>
   <div class="boks graf"><div id="graf"></div><div class="forklaring" id="forklaring"></div></div>
+  </div>
+
+  <div id="fane7" hidden>
+  <h3>P3C med 7 verktøy</h3>
+  <p class="liten" style="margin-top:-4px">To måter å få alle 7 plassene fylt, slik at alle 7 spolene i AMS-boksen kan brukes:
+     <b>A</b> = grunnpakken + 2 løse «P3C PrintTool 0,4 mm / 1,75 mm», <b>B</b> = ferdig pakke med 7 verktøy (Multi-Colorist Combo).</p>
+  <div class="boks"><table id="tabell7"></table></div>
+  <p class="liten">Total = billigste måte + frakt (frakt regnes én gang). Varsel kommer når totalen er mer enn 10 % lavere enn den første 7-verktøys-prisen i samme butikk.</p>
+  <h3>Totalpris over tid – 7 verktøy</h3>
+  <div class="boks graf"><div id="graf7"></div><div class="forklaring" id="forklaring7"></div></div>
+  </div>
 
   <h3>Butikker vi holder øye med</h3>
   <div class="boks"><div class="vakt" id="vakt"></div></div>
@@ -174,7 +198,10 @@ function vis(d) {
   // Røde varsler
   document.getElementById("varsler").innerHTML = butikker.filter(b => b.varsel_aktivt).map(b =>
     `<div class="varsel">🔻 PRISFALL: ${esc(b.navn)} er ${Math.abs(Math.round(b.endring_prosent))} % billigere enn da vi startet!
-       <small>Nå ${kr(b.siste.total)} (første pris ${kr(b.forste.total)}). <a href="${esc(b.url)}" target="_blank">Gå til butikken →</a></small></div>`).join("");
+       <small>Nå ${kr(b.siste.total)} (første pris ${kr(b.forste.total)}). <a href="${esc(b.url)}" target="_blank">Gå til butikken →</a></small></div>`).join("") +
+    butikker.filter(b => b.sju && b.sju.varsel_aktivt).map(b =>
+    `<div class="varsel">🔻 PRISFALL MED 7 VERKTØY: ${esc(b.navn)} er ${Math.abs(Math.round(b.sju.endring_prosent))} % billigere enn da vi startet!
+       <small>Nå ${kr(b.sju.beste)} (første pris ${kr(b.sju.forste.total)}). <a href="${esc(b.sju.verktoy_url || b.url)}" target="_blank">Gå til butikken →</a></small></div>`).join("");
 
   // Nye butikker
   const nye = Object.entries(d.nye_butikker || {}).filter(([, v]) => v.status === "funnet");
@@ -208,16 +235,58 @@ function vis(d) {
       v.status === "ikke funnet" ? ["ikke", "Ikke inne ennå"] : ["kan-ikke", "Kan ikke sjekkes automatisk"];
     return `<a href="${esc(v.sok)}" target="_blank" title="${esc(v.status)}"><b>${esc(n)}</b><br><span class="status ${kl}">${tekst}</span></a>`;
   }).join("");
-  tegnGraf(butikker);
+  tegnGraf(butikker, "historikk", "graf", "forklaring");
+  vis7(butikker);
+  // Fanene: toppen viser laveste pris for valgt fane
+  const beste7 = butikker.filter(b => b.sju && b.sju.beste).reduce((a, b) => (!a || b.sju.beste < a.sju.beste ? b : a), null);
+  const topp = {
+    5: billigst && [kr(billigst.siste.total), `laveste totalpris akkurat nå, hos <b>${esc(billigst.navn)}</b>`],
+    7: beste7 ? [kr(beste7.sju.beste), `laveste pris med 7 verktøy, hos <b>${esc(beste7.navn)}</b>`] : ["–", "ingen butikk har 7 verktøy ennå"],
+  };
+  document.querySelectorAll(".fane").forEach(f => f.onclick = () => {
+    document.querySelectorAll(".fane").forEach(x => x.classList.toggle("aktiv", x === f));
+    const n = f.dataset.fane;
+    document.getElementById("fane5").hidden = n !== "5";
+    document.getElementById("fane7").hidden = n !== "7";
+    if (topp[n]) { document.getElementById("laveste").textContent = topp[n][0]; document.getElementById("lavesteHvor").innerHTML = topp[n][1]; }
+    if (n === "7") tegnGraf(butikker.filter(b => (b.historikk7 || []).length), "historikk7", "graf7", "forklaring7");
+  });
   const url = new URL("prisvakt.ics", location.href).href;
   document.getElementById("kalUrl").textContent = url;
   document.getElementById("bunn").innerHTML = `Prisene sjekkes automatisk mandag, onsdag og fredag kl. 22.
     Del av <a href="https://enurpriv.github.io">Runes programsamling</a>. Bilde: Bambu Lab.`;
 }
 
-function tegnGraf(butikker) {
+function vis7(butikker) {
+  const med = butikker.filter(b => b.sju);
+  const billigst = med.filter(b => b.sju.beste).reduce((a, b) => (!a || b.sju.beste < a.sju.beste ? b : a), null);
+  const rader = med.sort((a, b) => (a.sju.beste ?? 1e9) - (b.sju.beste ?? 1e9)).map(b => {
+    const s = b.sju, e = s.endring_prosent || 0, frakt = b.siste.frakt;
+    const veiA = s.vei_a ? `<span class="vei">${kr(b.siste.pris)} + 2 × ${kr(s.verktoy_pris)}</span><br><b>${kr(s.vei_a - (frakt || 0))}</b>` +
+        (s.verktoy_lager ? `<br><span class="liten">Verktøy: ${esc(s.verktoy_lager)}</span>` : "") +
+        (s.vei_a && s.vei_b && s.beste_vei === "A" ? ` <span class="merke billigst">Billigst her</span>` : "")
+      : `<span class="liten">${esc(s.verktoy_status)}</span>`;
+    const veiB = s.vei_b ? `<b>${kr(s.pakke_pris)}</b>` + (s.pakke_original && b.valuta === "EUR" ? `<br><span class="liten">${s.pakke_original.toLocaleString("nb-NO")} €</span>` : "") +
+        (s.pakke_kilde ? `<br><span class="merke feil">Manuell pris</span>` : "") +
+        (s.vei_a && s.vei_b && s.beste_vei === "B" ? ` <span class="merke billigst">Billigst her</span>` : "")
+      : `<span class="liten">Selges ikke her</span>`;
+    return `<tr class="${b === billigst ? "beste" : ""}">
+      <td><span class="prikk" style="background:${b.farge}"></span><a href="${esc(s.verktoy_url || b.url)}" target="_blank">${esc(b.navn)}</a><br>
+          ${b === billigst ? `<span class="merke billigst">Billigst</span>` : ""}</td>
+      <td class="tall" data-l="A: grunnpakke + 2 verktøy">${veiA}</td>
+      <td class="tall" data-l="B: Multi-Colorist Combo">${veiB}</td>
+      <td class="tall" data-l="Frakt">${frakt == null ? `<span class="liten">Ukjent</span>` : frakt === 0 ? "Gratis" : kr(frakt)}</td>
+      <td class="tall total" data-l="Total">${s.beste ? kr(s.beste) : "–"}</td>
+      <td data-l="Siden start" class="tall ${e < 0 ? "ned" : e > 0 ? "opp" : ""}">${!s.beste ? "–" : (e === 0 ? "±0 %" : (e > 0 ? "+" : "−") + Math.abs(e).toLocaleString("nb-NO") + " %") + `<br><span class="liten">fra ${kr(s.forste.total)}</span>`}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("tabell7").innerHTML = `<tr class="hode"><th>Butikk</th><th class="tall">A: grunnpakke + 2 verktøy</th>
+    <th class="tall">B: Multi-Colorist Combo</th><th class="tall">Frakt</th><th class="tall">Total</th><th class="tall">Siden start</th></tr>` + rader;
+}
+
+function tegnGraf(butikker, felt, grafId, forklaringId) {
   const smal = innerWidth < 640, B = smal ? 420 : 900, H = smal ? 300 : 340, v = smal ? 58 : 80, h = 14, o = 16, u = 36, fs = smal ? 13 : 12;
-  const punkter = butikker.flatMap(b => b.historikk.map(p => ({ t: +new Date(p.dato), y: p.total })));
+  const punkter = butikker.flatMap(b => b[felt].map(p => ({ t: +new Date(p.dato), y: p.total })));
   if (!punkter.length) return;
   let t0 = Math.min(...punkter.map(p => p.t)), t1 = Math.max(...punkter.map(p => p.t));
   if (t0 === t1) { t0 -= 3 * 864e5; t1 += 3 * 864e5; }
@@ -236,14 +305,14 @@ function tegnGraf(butikker) {
   const hvert = Math.ceil(dager.length / (smal ? 4 : 8));
   dager.forEach((t, i) => { if (i % hvert === 0) svg += `<text x="${X(t)}" y="${H - 14}" fill="#9aa1ad" font-size="${fs}" text-anchor="${X(t) > B - 50 ? "end" : "middle"}">${dato(t)}</text>`; });
   butikker.forEach(b => {
-    const p = b.historikk.map(p => [X(+new Date(p.dato)), Y(p.total)]);
-    const grense = b.forste.total * 0.9;  // 10 %-grensen for butikken
+    const p = b[felt].map(p => [X(+new Date(p.dato)), Y(p.total)]);
+    const grense = b[felt][0].total * 0.9;  // 10 %-grensen for butikken
     svg += `<line x1="${v}" x2="${B - h}" y1="${Y(grense)}" y2="${Y(grense)}" stroke="${b.farge}" stroke-dasharray="3 6" opacity=".35"/>`;
     svg += `<polyline points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke="${b.farge}" stroke-width="3" stroke-linejoin="round"/>`;
     p.forEach(([x, y]) => svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="${b.farge}" stroke="#1d2027" stroke-width="2"/>`);
   });
-  document.getElementById("graf").innerHTML = svg + "</svg>";
-  document.getElementById("forklaring").innerHTML = butikker.map(b =>
+  document.getElementById(grafId).innerHTML = svg + "</svg>";
+  document.getElementById(forklaringId).innerHTML = butikker.map(b =>
     `<span><span class="prikk" style="background:${b.farge}"></span>${esc(b.navn)}</span>`).join("") +
     `<span>Stiplet linje = 10 %-grensen</span>`;
 }
