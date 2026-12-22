@@ -140,10 +140,14 @@ def let_etter_nye(kandidater, kjente):
             continue
         try:
             _, side = hent_side(url)
-            # en produktlenke med «p3c» i, men ikke selve søkelenken
+            # en produktlenke med «p3c» i, men ikke selve søkelenken og ikke tilbehør
+            # (f.eks. «dyse for Bambu Lab H3C og P3C»)
+            tilbehor = r"(?i)search|sok|[?&]s?q=|query=|for-|hotend|dyse|nozzle|plate|vifte|fan|sock|reservedel|tool|filament|kabel|deler"
             lenker = [l for l in re.findall(r'href="([^"]+)"', side)
-                      if "p3c" in l.lower() and not re.search(r"(?i)search|sok|[?&]q=|query=", l)]
-            treff = lenker or re.search(r'"name"\s*:\s*"[^"]*P3C[^"]*"', side)
+                      if "p3c" in l.lower() and not re.search(tilbehor, l)]
+            navn_treff = [n for n in re.findall(r'"name"\s*:\s*"([^"]*P3C[^"]*)"', side)
+                          if not re.search(tilbehor, n)]
+            treff = lenker or navn_treff
             funn[navn] = {"status": "funnet" if treff else "ikke funnet", "sok": url}
         except Exception as e:
             funn[navn] = {"status": f"kunne ikke sjekke ({e})", "sok": url}
