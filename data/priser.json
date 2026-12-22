@@ -339,6 +339,7 @@
     "pakke_pris": 13839,
     "pakke_kilde": "manuelt registrert pris",
     "vei_b": 13839,
+    "pakke_original": 1299,
     "beste": 13839,
     "beste_vei": "B",
     "forste": {
@@ -352,7 +353,7 @@
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-22T09:55+01:00",
+ "oppdatert": "2026-12-22T09:58+01:00",
  "euro": {
   "kurs": 10.6535,
   "dato": "2026-12-21"
