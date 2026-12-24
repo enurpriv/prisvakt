@@ -36,6 +36,13 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-23",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -55,7 +62,7 @@
     "kampanje": true,
     "frakt": 0,
     "total": 13253,
-    "dato": "2026-12-22"
+    "dato": "2026-12-23"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -117,6 +124,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-23",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -136,7 +150,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-22"
+    "dato": "2026-12-23"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -150,6 +164,11 @@
    "historikk7": [
     {
      "dato": "2026-12-22",
+     "total": 17086,
+     "vei": "A"
+    },
+    {
+     "dato": "2026-12-23",
      "total": 17086,
      "vei": "A"
     }
@@ -211,6 +230,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-23",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -230,7 +256,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-22"
+    "dato": "2026-12-23"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -292,6 +318,13 @@
      "frakt": 0,
      "total": 12241,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-23",
+     "pris": 12208,
+     "frakt": 0,
+     "total": 12208,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -301,7 +334,7 @@
    "valuta": "EUR",
    "frakt_tekst": "Gratis frakt til Norge over 119 €",
    "siste": {
-    "pris": 12241,
+    "pris": 12208,
     "forpris": null,
     "lager": null,
     "kilde": "manuelt registrert pris",
@@ -310,8 +343,8 @@
     "pris_original": 1149,
     "kampanje": false,
     "frakt": 0,
-    "total": 12241,
-    "dato": "2026-12-22"
+    "total": 12208,
+    "dato": "2026-12-23"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -320,12 +353,17 @@
     "total": 12461,
     "kampanje": false
    },
-   "endring_prosent": -1.8,
+   "endring_prosent": -2.0,
    "varsel_aktivt": false,
    "historikk7": [
     {
      "dato": "2026-12-22",
      "total": 13839,
+     "vei": "B"
+    },
+    {
+     "dato": "2026-12-23",
+     "total": 13802,
      "vei": "B"
     }
    ],
@@ -336,27 +374,27 @@
     "verktoy_status": "Selges ikke her ennå",
     "vei_a": null,
     "pakke_navn": "Multi-Colorist Combo",
-    "pakke_pris": 13839,
+    "pakke_pris": 13802,
     "pakke_kilde": "manuelt registrert pris",
-    "vei_b": 13839,
+    "vei_b": 13802,
     "pakke_original": 1299,
-    "beste": 13839,
+    "beste": 13802,
     "beste_vei": "B",
     "forste": {
      "dato": "2026-12-22",
      "total": 13839,
      "vei": "B"
     },
-    "endring_prosent": -0.0,
+    "endring_prosent": -0.3,
     "varsel_aktivt": false
    }
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-22T10:02+01:00",
+ "oppdatert": "2026-12-24T01:23+01:00",
  "euro": {
-  "kurs": 10.6535,
-  "dato": "2026-12-21"
+  "kurs": 10.625,
+  "dato": "2026-12-23"
  },
  "nye_butikker": {
   "Komplett": {
