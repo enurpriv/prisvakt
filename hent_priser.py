@@ -16,7 +16,6 @@ DATAFIL = MAPPE / "data" / "priser.json"
 KALENDER = MAPPE / "prisvakt.ics"
 OSLO = ZoneInfo("Europe/Oslo")
 GRENSE = 10  # varsle når prisen er mer enn så mange prosent under første pris
-NETTSIDE = "https://enurpriv.github.io/prisvakt/"
 NETTLESER = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
              "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 
@@ -159,7 +158,7 @@ def sjekk_sju(b, rad, kurs):
             lenker = [l for l in re.findall(r'href="([^"]+)"', side)
                       if re.search(VERKTØY_LENKE, l) and not re.search(r"(?i)2-?(dot-)?85|base|fan", l)]
             if lenker:
-                sju["verktoy_status"] = "Har dukket opp – si fra til Claude"
+                sju["verktoy_status"] = "Har dukket opp"
         except Exception:
             pass
     if b.get("pakke7_manuell_pris"):
@@ -220,7 +219,7 @@ def let_etter_nye(kandidater, kjente):
 # ---------- Kalender ----------
 
 def lag_ics(varsler):
-    linjer = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//enurpriv//prisvakt//NO",
+    linjer = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//enur//prisvakt//NO",
               "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Prisvakt",
               "X-WR-TIMEZONE:Europe/Oslo", "COLOR:red", "REFRESH-INTERVAL;VALUE=DURATION:PT6H"]
     def rens(t):
@@ -229,8 +228,8 @@ def lag_ics(varsler):
         dag = datetime.date.fromisoformat(v["kalenderdato"])
         tittel = f"🔻 P3C{' med 7 verktøy' if v.get('variant') else ''} {v['fall']} % billigere hos {v['butikk']}: {v['total']:,} kr".replace(",", " ")
         beskrivelse = (f"{v['butikk']}: {v['total']:,} kr (første pris {v['forste']:,} kr).\n"
-                       f"Butikk: {v['url']}\nPrisvakt: {NETTSIDE}").replace(",", " ")
-        linjer += ["BEGIN:VEVENT", f"UID:{v['id']}@prisvakt.enurpriv",
+                       f"Butikk: {v['url']}").replace(",", " ")
+        linjer += ["BEGIN:VEVENT", f"UID:{v['id']}@prisvakt.enur",
                    f"DTSTAMP:{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}",
                    f"DTSTART;VALUE=DATE:{dag:%Y%m%d}",
                    f"DTEND;VALUE=DATE:{dag + datetime.timedelta(days=1):%Y%m%d}",

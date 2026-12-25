@@ -108,12 +108,33 @@
     td:first-child { grid-column: 1 / -1; font-size: 18px; }
     td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--svak); }
   }
+
+  /* Gul «?» og hjelpevinduet */
+  .hjelpknapp { position: absolute; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0;
+                background: #f2b632; color: #2a2118; font: 700 26px/1 system-ui, sans-serif; cursor: pointer;
+                box-shadow: inset -3px -4px 6px rgba(0,0,0,.2), 0 3px 6px rgba(0,0,0,.35); }
+  dialog#hjelp { border: 1px solid var(--kant); border-radius: 18px; padding: 0; max-width: min(94vw, 640px); width: 100%;
+                 background: var(--kort); color: var(--tekst); box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+  dialog#hjelp::backdrop { background: rgba(5,6,10,.7); }
+  .dh { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 0; }
+  .dh h2 { font-size: 1.35rem; margin: 0; }
+  .x { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--kant); background: transparent; color: var(--tekst); font-size: 1.2rem; cursor: pointer; flex: none; }
+  .hfaner { display: flex; gap: 6px; padding: 12px 18px 0; overflow-x: auto; }
+  .hfaner button { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--kant); background: transparent;
+                   color: var(--tekst); font: 600 .9rem system-ui, sans-serif; cursor: pointer; }
+  .hfaner button[aria-selected=true] { background: #5a4a80; border-color: #8a72c4; color: #fff; }
+  .tp { padding: 6px 18px 18px; max-height: min(62vh, 560px); overflow-y: auto; line-height: 1.5; }
+  .tp h3 { font-size: 1.02rem; margin: 16px 0 4px; }
+  .tp p, .tp li { margin: 0 0 8px; }
+  .tp ul, .tp ol { padding-left: 20px; margin: 0 0 8px; }
+  .sig { margin: 0; padding: 10px 18px 16px; border-top: 1px solid var(--kant); text-align: right; font-weight: 600; font-size: .9rem; color: var(--svak); }
 </style>
 </head>
 <body>
 <div class="ramme">
 
   <section class="topp">
+    <button class="hjelpknapp" id="hjelpKnapp" aria-label="Hjelp og informasjon" title="Hjelp og informasjon">?</button>
     <img src="p3c.jpg" alt="Bambu Lab P3C med kolibri skrevet ut i mange farger">
     <div>
       <h1>Prisvakt</h1>
@@ -167,9 +188,120 @@
   </div>
 
   <footer id="bunn"></footer>
+  <p class="liten" id="versjon" style="margin-top:4px"></p>
 </div>
 
+<dialog id="hjelp" aria-labelledby="hjelpTittel">
+  <div class="dh"><h2 id="hjelpTittel">Om Prisvakt</h2><button class="x" id="hjelpLukk" aria-label="Lukk">✕</button></div>
+  <div class="hfaner" role="tablist">
+    <button role="tab" data-t="start" aria-selected="true">Kom i gang</button>
+    <button role="tab" data-t="faner">5 eller 7 verktøy</button>
+    <button role="tab" data-t="priser">Slik regnes prisene</button>
+    <button role="tab" data-t="varsel">Varsler og kalender</button>
+    <button role="tab" data-t="butikker">Butikkene</button>
+    <button role="tab" data-t="tips">Tips og vanlige feil</button>
+  </div>
+
+  <div class="tp" data-p="start">
+    <h3>Hva programmet gjør</h3>
+    <p>Prisvakt følger med på prisen på 3D-printeren <b>Bambu Lab P3C</b> i nettbutikker som selger til Norge.
+       Prisene sjekkes automatisk mandag, onsdag og fredag kveld etter kl. 22, så de nye prisene ligger klare neste morgen.</p>
+    <h3>Det du ser på siden</h3>
+    <ul>
+      <li><b>Toppen:</b> den laveste totalprisen akkurat nå, og hvilken butikk som har den. Under står når prisene sist ble sjekket, hvor mange butikker som følges og dagens eurokurs.</li>
+      <li><b>Rød stripe:</b> vises når en butikk er mer enn 10 % billigere enn da vi begynte å følge den.</li>
+      <li><b>Grønn stripe:</b> vises når P3C ser ut til å ha dukket opp i en ny butikk.</li>
+      <li><b>Fanene:</b> «Grunnpakke, 5 verktøy» og «Fullt utstyrt, 7 verktøy». Se fanen «5 eller 7 verktøy».</li>
+      <li><b>Tabell:</b> pris, frakt, total, endring siden start og lagerstatus for hver butikk. Den billigste er uthevet i grønt. På mobilen vises hver butikk som et kort.</li>
+      <li><b>Graf:</b> totalprisen over tid, én farge per butikk.</li>
+      <li><b>Butikker vi holder øye med:</b> butikker som ikke har P3C ennå, men som sjekkes hver gang.</li>
+      <li><b>Nederst:</b> versjonen av programmet og når prisene sist ble hentet.</li>
+    </ul>
+    <h3>Som app på mobilen</h3>
+    <p>Åpne siden i Chrome, trykk de tre prikkene og velg «Legg til på startskjermen» eller «Installer app». På iPhone: Del-knappen i Safari → «Legg til på Hjem-skjerm».</p>
+  </div>
+
+  <div class="tp" data-p="faner" hidden>
+    <h3>Grunnpakke – 5 verktøy</h3>
+    <p>P3C leveres med 5 like verktøy (PrintTools) med 0,4 mm dyse. Denne fanen viser prisen på selve grunnpakken i hver butikk.</p>
+    <h3>Fullt utstyrt – 7 verktøy</h3>
+    <p>Verktøyholderen har plass til 7 verktøy. Med alle 7 kan du skrive ut med 7 farger samtidig og bruke alle 7 spolene i AMS-boksen. Fanen viser to måter å komme dit på, for hver butikk:</p>
+    <ul>
+      <li><b>A:</b> grunnpakken + 2 løse «P3C PrintTool 0,4 mm / 1,75 mm».</li>
+      <li><b>B:</b> en ferdig pakke med 7 verktøy (Multi-Colorist Combo).</li>
+    </ul>
+    <p>Totalen er den billigste av de to måtene i butikken. Har butikken begge, merkes den billigste med «Billigst her».
+       «Selges ikke her ennå» betyr at butikken ikke har verktøyet. Programmet sjekker likevel hver gang, og sier fra når det dukker opp.</p>
+    <p>Den store prisen øverst på siden følger fanen du har valgt.</p>
+  </div>
+
+  <div class="tp" data-p="priser" hidden>
+    <h3>Total = pris + frakt</h3>
+    <p>Frakten tas med der butikken viser den på produktsiden. «Gratis» betyr gratis frakt for en ordre i denne størrelsen.
+       «Ukjent» betyr at frakten først vises i kassen. Da regnes totalen uten frakt, så den virkelige prisen kan være litt høyere.</p>
+    <h3>Euro blir kroner</h3>
+    <p>Butikker som oppgir pris i euro, regnes om til kroner med dagens offisielle kurs fra Norges Bank. Både europrisen og kroneprisen vises.
+       Merk at toll og norsk merverdiavgift kan komme i tillegg ved kjøp fra EU, avhengig av butikken.</p>
+    <h3>Siden start</h3>
+    <p>Viser hvor mye totalen har endret seg siden den første prisen vi fant i samme butikk. Grønn minus betyr billigere, rød pluss betyr dyrere.</p>
+    <h3>Kampanje og førpris</h3>
+    <p>Viser butikken en førpris som er høyere enn dagens pris, får den merket «Kampanje», og førprisen vises overstrøket.</p>
+    <h3>Manuell pris</h3>
+    <p>Noen butikker stenger for automatisk lesing. Da brukes en pris som er lagt inn for hånd, merket «Manuell pris». Den følger ikke med på endringer av seg selv.</p>
+  </div>
+
+  <div class="tp" data-p="varsel" hidden>
+    <h3>Når kommer et varsel?</h3>
+    <p>Når totalen i en butikk er <b>mer enn 10 % lavere</b> enn den første prisen vi fant i den samme butikken. Det gjelder hver butikk for seg, og for både 5 og 7 verktøy.
+       Den stiplede linjen i grafen viser 10 %-grensen for hver butikk.</p>
+    <p>Du får nytt varsel hver gang prisen endrer seg igjen mens den er under grensen.</p>
+    <h3>Hvor ser jeg varselet?</h3>
+    <ul>
+      <li><b>I appen:</b> en rød, pulserende stripe øverst med butikk, pris og lenke.</li>
+      <li><b>I Google Kalender:</b> en heldagshendelse dagen etter at prisen falt, med lenke til butikken.</li>
+    </ul>
+    <h3>Legge inn kalenderen</h3>
+    <ol>
+      <li>Gå til Google Kalender i nettleseren (calendar.google.com). Mobilappen kan ikke legge til kalendere fra en adresse.</li>
+      <li>Ved «Andre kalendere»: trykk <b>+</b> → <b>Fra URL</b>.</li>
+      <li>Lim inn adressen som står i boksen «Varsler i Google Kalender» nederst på siden, og trykk «Legg til kalender».</li>
+      <li>Gi kalenderen rød farge med de tre prikkene ved navnet.</li>
+    </ol>
+    <p>Google oppdaterer slike kalendere bare noen ganger i døgnet, så et varsel kan komme noen timer etter at prisen ble sjekket.</p>
+  </div>
+
+  <div class="tp" data-p="butikker" hidden>
+    <h3>Butikkene i tabellen</h3>
+    <p>Hver butikk har et merke for type (nettbutikk eller fysisk butikk) og hvor den holder til. Navnet er en lenke til produktsiden.</p>
+    <h3>Butikker vi holder øye med</h3>
+    <ul>
+      <li><b>«Ikke inne ennå»</b> (grått): butikken har ikke P3C, men søket der sjekkes hver gang.</li>
+      <li><b>«Kan ikke sjekkes automatisk»</b> (oransje): butikken stenger for automatisk søk. Trykk på navnet for å se selv.</li>
+      <li><b>«Funnet!»</b> (grønt): P3C ser ut til å ha dukket opp. Da kan butikken legges til i tabellen.</li>
+    </ul>
+    <p>Tilbehør som dyser, hotends og plater «for P3C» regnes ikke som funn. Det er bare selve printeren som teller.</p>
+  </div>
+
+  <div class="tp" data-p="tips" hidden>
+    <h3>Tips</h3>
+    <ul>
+      <li>Sjekk lagerstatus før du bestiller. En lav pris hjelper lite hvis varen først kommer om flere måneder.</li>
+      <li>Ved 7 verktøy er en ferdig pakke ofte billigere enn grunnpakke + løse verktøy.</li>
+      <li>Trykk på et butikknavn for å gå rett til produktsiden.</li>
+    </ul>
+    <h3>Vanlige feil</h3>
+    <ul>
+      <li><b>Gamle priser på skjermen:</b> trekk ned for å laste siden på nytt, eller lukk og åpne appen.</li>
+      <li><b>«Kunne ikke lese»:</b> butikken har endret nettsiden sin eller stengte for lesing akkurat da. Den forrige prisen står fortsatt i grafen.</li>
+      <li><b>Ingen varsel i kalenderen:</b> det er helt normalt så lenge ingen butikk har falt mer enn 10 %.</li>
+    </ul>
+  </div>
+
+  <p class="sig" id="signatur">Et Enur-program · versjon 1.0</p>
+</dialog>
+
 <script>
+const VERSJON = "1.0";
 const FARGER = ["var(--f1)", "var(--f2)", "var(--f3)", "var(--f4)", "#ff6b9d", "#9be15d"];
 const kr = n => n == null ? "–" : Math.round(n).toLocaleString("nb-NO") + " kr";
 const dato = d => new Date(d).toLocaleDateString("nb-NO", { day: "numeric", month: "short" });
@@ -206,7 +338,7 @@ function vis(d) {
   // Nye butikker
   const nye = Object.entries(d.nye_butikker || {}).filter(([, v]) => v.status === "funnet");
   document.getElementById("nye").innerHTML = nye.length ? `<div class="ny">🆕 P3C ser ut til å ha dukket opp hos
-     ${nye.map(([n, v]) => `<a href="${esc(v.sok)}" target="_blank">${esc(n)}</a>`).join(", ")}. Si fra til Claude, så legges butikken til i overvåkingen.</div>` : "";
+     ${nye.map(([n, v]) => `<a href="${esc(v.sok)}" target="_blank">${esc(n)}</a>`).join(", ")}. Da kan butikken legges til i overvåkingen.</div>` : "";
 
   // Tabell
   const rader = butikker.sort((a, b) => a.siste.total - b.siste.total).map(b => {
@@ -253,8 +385,8 @@ function vis(d) {
   });
   const url = new URL("prisvakt.ics", location.href).href;
   document.getElementById("kalUrl").textContent = url;
-  document.getElementById("bunn").innerHTML = `Prisene sjekkes automatisk mandag, onsdag og fredag kl. 22.
-    Del av <a href="https://enurpriv.github.io">Runes programsamling</a>. Bilde: Bambu Lab.`;
+  document.getElementById("bunn").innerHTML = `Prisene sjekkes automatisk mandag, onsdag og fredag etter kl. 22. Bilde: Bambu Lab.`;
+  visVersjon(d.oppdatert);
 }
 
 function vis7(butikker) {
@@ -316,6 +448,29 @@ function tegnGraf(butikker, felt, grafId, forklaringId) {
     `<span><span class="prikk" style="background:${b.farge}"></span>${esc(b.navn)}</span>`).join("") +
     `<span>Stiplet linje = 10 %-grensen</span>`;
 }
+
+// Versjon og tidspunkt for siste henting, nederst på siden og i hjelpevinduet.
+function visVersjon(hentet) {
+  let tekst = `Versjon ${VERSJON}`;
+  if (hentet) {
+    const t = new Date(hentet);
+    tekst += ` · Priser hentet ${t.toLocaleDateString("nb-NO", { day: "numeric", month: "short" })} kl. ${t.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })}`;
+  }
+  document.getElementById("versjon").textContent = tekst;
+  document.getElementById("signatur").textContent = "Et Enur-program · " + tekst.replace("Versjon", "versjon");
+}
+visVersjon(null);
+
+// Hjelpevinduet
+const hjelp = document.getElementById("hjelp");
+document.getElementById("hjelpKnapp").onclick = () => hjelp.showModal();
+document.getElementById("hjelpLukk").onclick = () => hjelp.close();
+hjelp.addEventListener("click", e => { if (e.target === hjelp) hjelp.close(); });
+document.querySelector(".hfaner").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  hjelp.querySelectorAll(".hfaner button").forEach(x => x.setAttribute("aria-selected", x === b));
+  hjelp.querySelectorAll(".tp").forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
+});
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
