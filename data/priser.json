@@ -429,14 +429,14 @@
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-25T20:56+01:00",
+ "oppdatert": "2026-12-25T20:59+01:00",
  "euro": {
   "kurs": 10.625,
   "dato": "2026-12-23"
  },
  "nye_butikker": {
   "Komplett": {
-   "status": "ikke funnet",
+   "status": "kunne ikke sjekke (The read operation timed out)",
    "sok": "https://www.komplett.no/search?q=bambu%20p3c"
   },
   "Elkjøp": {
@@ -444,7 +444,7 @@
    "sok": "https://www.elkjop.no/search?q=bambu%20p3c"
   },
   "Power": {
-   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
+   "status": "ikke funnet",
    "sok": "https://www.power.no/search/?q=bambu%20p3c"
   },
   "Kjell & Company": {
@@ -460,7 +460,7 @@
    "sok": "https://www.proshop.no/?s=bambu+p3c"
   },
   "Multicom": {
-   "status": "kunne ikke sjekke (<urlopen error timed out>)",
+   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
    "sok": "https://www.multicom.no/search?q=bambu+p3c"
   },
   "Dustin Home": {
