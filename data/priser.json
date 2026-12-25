@@ -43,6 +43,13 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-25",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -62,7 +69,7 @@
     "kampanje": true,
     "frakt": 0,
     "total": 13253,
-    "dato": "2026-12-23"
+    "dato": "2026-12-25"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -131,6 +138,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-25",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -150,7 +164,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-23"
+    "dato": "2026-12-25"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -169,6 +183,11 @@
     },
     {
      "dato": "2026-12-23",
+     "total": 17086,
+     "vei": "A"
+    },
+    {
+     "dato": "2026-12-25",
      "total": 17086,
      "vei": "A"
     }
@@ -237,6 +256,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-25",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -256,7 +282,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-23"
+    "dato": "2026-12-25"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -325,6 +351,13 @@
      "frakt": 0,
      "total": 12208,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-25",
+     "pris": 12208,
+     "frakt": 0,
+     "total": 12208,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -344,7 +377,7 @@
     "kampanje": false,
     "frakt": 0,
     "total": 12208,
-    "dato": "2026-12-23"
+    "dato": "2026-12-25"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -363,6 +396,11 @@
     },
     {
      "dato": "2026-12-23",
+     "total": 13802,
+     "vei": "B"
+    },
+    {
+     "dato": "2026-12-25",
      "total": 13802,
      "vei": "B"
     }
@@ -391,7 +429,7 @@
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-24T01:23+01:00",
+ "oppdatert": "2026-12-25T20:56+01:00",
  "euro": {
   "kurs": 10.625,
   "dato": "2026-12-23"
@@ -406,7 +444,7 @@
    "sok": "https://www.elkjop.no/search?q=bambu%20p3c"
   },
   "Power": {
-   "status": "ikke funnet",
+   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
    "sok": "https://www.power.no/search/?q=bambu%20p3c"
   },
   "Kjell & Company": {
@@ -422,7 +460,7 @@
    "sok": "https://www.proshop.no/?s=bambu+p3c"
   },
   "Multicom": {
-   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
+   "status": "kunne ikke sjekke (<urlopen error timed out>)",
    "sok": "https://www.multicom.no/search?q=bambu+p3c"
   },
   "Dustin Home": {

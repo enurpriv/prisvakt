@@ -12,6 +12,7 @@ Følger prisen på 3D-printeren **Bambu Lab P3C** (grunnpakken med 5 verktøy) i
   rød stripe i appen og en rød heldagshendelse i Google Kalender med lenke til butikken
 - **Fliken «7 verktøy»:** pris for P3C med alle 7 verktøyplassene fylt, på to måter per butikk:
   A = grunnpakken + 2 løse «P3C PrintTool 0,4 mm / 1,75 mm», B = ferdig Multi-Colorist Combo. Viser billigste, graf og samme 10 %-varsel
+- Gul «?» øverst til høyre med hjelp i seks faner, og signaturen «Et Enur-program» med versjon og når prisene sist ble hentet
 - Ser etter P3C hos andre norske butikker og sier fra når den dukker opp
 - Bambu Labs EU-butikk oppgir euro; det regnes om med dagens kurs fra Norges Bank
 
@@ -36,6 +37,7 @@ Følger prisen på 3D-printeren **Bambu Lab P3C** (grunnpakken med 5 verktøy) i
 - Multi-Colorist Combo hos Bambu EU er en manuelt registrert pris (1 299 €), av samme grunn som grunnpakken der.
 
 ## Status
-Versjon 1, desember 2026. Bilde: Bambu Lab.
+**Versjon 1.0** (desember 2026). Versjonen og tidspunktet for siste prishenting står nederst på siden og i hjelpevinduet.
+Deles ikke (ingen delekopi på Cloudflare). Bilde: Bambu Lab.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io
