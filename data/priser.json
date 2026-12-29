@@ -50,6 +50,13 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-28",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -69,7 +76,7 @@
     "kampanje": true,
     "frakt": 0,
     "total": 13253,
-    "dato": "2026-12-25"
+    "dato": "2026-12-28"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -145,6 +152,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-28",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -164,7 +178,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-25"
+    "dato": "2026-12-28"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -188,6 +202,11 @@
     },
     {
      "dato": "2026-12-25",
+     "total": 17086,
+     "vei": "A"
+    },
+    {
+     "dato": "2026-12-28",
      "total": 17086,
      "vei": "A"
     }
@@ -263,6 +282,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-28",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -282,7 +308,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-25"
+    "dato": "2026-12-28"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -358,6 +384,13 @@
      "frakt": 0,
      "total": 12208,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-28",
+     "pris": 12212,
+     "frakt": 0,
+     "total": 12212,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -367,7 +400,7 @@
    "valuta": "EUR",
    "frakt_tekst": "Gratis frakt til Norge over 119 €",
    "siste": {
-    "pris": 12208,
+    "pris": 12212,
     "forpris": null,
     "lager": null,
     "kilde": "manuelt registrert pris",
@@ -376,8 +409,8 @@
     "pris_original": 1149,
     "kampanje": false,
     "frakt": 0,
-    "total": 12208,
-    "dato": "2026-12-25"
+    "total": 12212,
+    "dato": "2026-12-28"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -403,6 +436,11 @@
      "dato": "2026-12-25",
      "total": 13802,
      "vei": "B"
+    },
+    {
+     "dato": "2026-12-28",
+     "total": 13807,
+     "vei": "B"
     }
    ],
    "sju": {
@@ -412,31 +450,31 @@
     "verktoy_status": "Selges ikke her ennå",
     "vei_a": null,
     "pakke_navn": "Multi-Colorist Combo",
-    "pakke_pris": 13802,
+    "pakke_pris": 13807,
     "pakke_kilde": "manuelt registrert pris",
-    "vei_b": 13802,
+    "vei_b": 13807,
     "pakke_original": 1299,
-    "beste": 13802,
+    "beste": 13807,
     "beste_vei": "B",
     "forste": {
      "dato": "2026-12-22",
      "total": 13839,
      "vei": "B"
     },
-    "endring_prosent": -0.3,
+    "endring_prosent": -0.2,
     "varsel_aktivt": false
    }
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-26T01:00+01:00",
+ "oppdatert": "2026-12-29T03:59+01:00",
  "euro": {
-  "kurs": 10.625,
-  "dato": "2026-12-23"
+  "kurs": 10.6288,
+  "dato": "2026-12-28"
  },
  "nye_butikker": {
   "Komplett": {
-   "status": "ikke funnet",
+   "status": "kunne ikke sjekke (The read operation timed out)",
    "sok": "https://www.komplett.no/search?q=bambu%20p3c"
   },
   "Elkjøp": {
@@ -444,7 +482,7 @@
    "sok": "https://www.elkjop.no/search?q=bambu%20p3c"
   },
   "Power": {
-   "status": "ikke funnet",
+   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
    "sok": "https://www.power.no/search/?q=bambu%20p3c"
   },
   "Kjell & Company": {
