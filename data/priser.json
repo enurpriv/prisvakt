@@ -571,7 +571,7 @@
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-31T09:16+01:00",
+ "oppdatert": "2026-12-31T09:24+01:00",
  "euro": {
   "kurs": 10.6225,
   "dato": "2026-12-30"
@@ -610,8 +610,9 @@
    "sok": "https://www.dustinhome.no/search/bambu%20p3c"
   },
   "CS Megastore": {
-   "status": "funnet",
-   "sok": "https://www.csmegastore.no/l/0/s?sq=bambu+p3c"
+   "status": "ikke funnet",
+   "sok": "https://www.csmegastore.no/l/0/s?sq=bambu+p3c",
+   "merknad": "bare tilbehør (høyeste pris 1527 kr)"
   }
  }
 }
