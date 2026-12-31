@@ -283,7 +283,7 @@
       <li><b>«Kan ikke sjekkes automatisk»</b> (oransje): butikken stenger for automatisk søk. Trykk på navnet for å se selv.</li>
       <li><b>«Funnet!»</b> (grønt): P3C ser ut til å ha dukket opp. Da kan butikken legges til i tabellen.</li>
     </ul>
-    <p>Tilbehør som dyser, hotends og plater «for P3C» regnes ikke som funn. Det er bare selve printeren som teller.</p>
+    <p>Tilbehør som dyser, hotends og plater «for P3C» regnes ikke som funn. Det er bare selve printeren som teller. Derfor teller et funn bare når prisen er over 7 000 kr. Da blir deler og tilbehør borte, samme hvilket språk de står på.</p>
   </div>
 
   <div class="tp" data-p="tips" hidden>
@@ -301,11 +301,11 @@
     </ul>
   </div>
 
-  <p class="sig" id="signatur">Et Enur-program · versjon 1.1</p>
+  <p class="sig" id="signatur">Et Enur-program · versjon 1.2</p>
 </dialog>
 
 <script>
-const VERSJON = "1.1";
+const VERSJON = "1.2";
 const FARGER = ["var(--f1)", "var(--f2)", "var(--f3)", "var(--f4)", "#ff6b9d", "#9be15d"];
 const kr = n => n == null ? "–" : Math.round(n).toLocaleString("nb-NO") + " kr";
 const dato = d => new Date(d).toLocaleDateString("nb-NO", { day: "numeric", month: "short" });
@@ -342,7 +342,7 @@ function vis(d) {
   // Nye butikker
   const nye = Object.entries(d.nye_butikker || {}).filter(([, v]) => v.status === "funnet");
   document.getElementById("nye").innerHTML = nye.length ? `<div class="ny">🆕 P3C ser ut til å ha dukket opp hos
-     ${nye.map(([n, v]) => `<a href="${esc(v.sok)}" target="_blank">${esc(n)}</a>`).join(", ")}. Da kan butikken legges til i overvåkingen.</div>` : "";
+     ${nye.map(([n, v]) => `<a href="${esc(v.sok)}" target="_blank">${esc(n)}</a>${v.pris ? ` (${kr(v.pris)})` : ""}`).join(", ")}. Da kan butikken legges til i overvåkingen.</div>` : "";
 
   // Tabell
   const rader = butikker.sort((a, b) => a.siste.total - b.siste.total).map(b => {
@@ -370,7 +370,7 @@ function vis(d) {
   document.getElementById("vakt").innerHTML = Object.entries(d.nye_butikker || {}).map(([n, v]) => {
     const [kl, tekst] = v.status === "funnet" ? ["funnet", "Funnet!"] :
       v.status === "ikke funnet" ? ["ikke", "Ikke inne ennå"] : ["kan-ikke", "Kan ikke sjekkes automatisk"];
-    return `<a href="${esc(v.sok)}" target="_blank" title="${esc(v.status)}"><b>${esc(n)}</b><br><span class="status ${kl}">${tekst}</span></a>`;
+    return `<a href="${esc(v.sok)}" target="_blank" title="${esc(v.merknad || v.status)}"><b>${esc(n)}</b><br><span class="status ${kl}">${tekst}</span></a>`;
   }).join("");
   tegnGraf(butikker, "historikk", "graf", "forklaring");
   vis7(butikker);

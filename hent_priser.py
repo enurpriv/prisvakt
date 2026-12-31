@@ -222,23 +222,48 @@ def kanskje_varsle(data, butikk_id, navn, url, dato, total, forste, variant=None
     return fall
 
 
+MINSTE_FUNNPRIS = 7000   # Runes regel 31.12: et funn teller bare over 7 000 kr (tilbehør koster mindre)
+
+
+def pris_etter(tekst):
+    """Første pris som står etter et funn, f.eks. «742,00», «14 490,-» eller "price": 14490."""
+    m = re.search(r'"price"\s*:\s*"?(\d+(?:\.\d+)?)'
+                  r'|(?<![\d.,])(\d{1,3}(?:[ .\u00a0]\d{3})*|\d+)(?:,\d{2}|,-)(?![\d])', tekst)
+    if not m:
+        return None
+    return float(m.group(1)) if m.group(1) else tall(m.group(0))
+
+
 def let_etter_nye(kandidater, kjente):
-    """Ser etter P3C i søket hos andre norske butikker."""
+    """Ser etter P3C i søket hos andre norske butikker. Bare varer over 7 000 kr teller."""
     funn = {}
     for navn, url in kandidater.items():
         if navn in kjente:
             continue
         try:
             _, side = hent_side(url)
-            # en produktlenke med «p3c» i, men ikke selve søkelenken og ikke tilbehør
+            # en produktlenke eller et produktnavn med «p3c» i, men ikke selve søkelenken og ikke tilbehør
             # (f.eks. «dyse for Bambu Lab H3C og P3C»)
             tilbehor = r"(?i)search|sok|[?&]s?q=|query=|for-|hotend|dyse|nozzle|plate|vifte|fan|sock|reservedel|tool|filament|kabel|deler"
-            lenker = [l for l in re.findall(r'href="([^"]+)"', side)
-                      if "p3c" in l.lower() and not re.search(tilbehor, l)]
-            navn_treff = [n for n in re.findall(r'"name"\s*:\s*"([^"]*P3C[^"]*)"', side)
-                          if not re.search(tilbehor, n)]
-            treff = lenker or navn_treff
-            funn[navn] = {"status": "funnet" if treff else "ikke funnet", "sok": url}
+            steder = [m.start() for m in re.finditer(r'href="([^"]+)"', side)
+                      if "p3c" in m.group(1).lower() and not re.search(tilbehor, m.group(1))]
+            steder += [m.start() for m in re.finditer(r'"name"\s*:\s*"([^"]*P3C[^"]*)"', side)
+                       if not re.search(tilbehor, m.group(1))]
+            # prisen som står like etter hvert treff (før neste treff)
+            steder.sort()
+            priser = []
+            for i, start in enumerate(steder):
+                slutt = min(steder[i + 1] if i + 1 < len(steder) else len(side), start + 3000)
+                pris = pris_etter(ren_tekst(side[start:slutt]) if "<" in side[start:slutt] else side[start:slutt])
+                if pris:
+                    priser.append(pris)
+            store = [p for p in priser if p >= MINSTE_FUNNPRIS]
+            if store:
+                funn[navn] = {"status": "funnet", "sok": url, "pris": round(min(store))}
+            else:
+                funn[navn] = {"status": "ikke funnet", "sok": url}
+                if priser:
+                    funn[navn]["merknad"] = f"bare tilbehør (høyeste pris {round(max(priser))} kr)"
         except Exception as e:
             funn[navn] = {"status": f"kunne ikke sjekke ({e})", "sok": url}
     return funn
