@@ -158,7 +158,7 @@
   <div id="fane5">
   <h3>Dagens priser</h3>
   <div class="boks"><table id="tabell"></table></div>
-  <p class="liten">Total = pris + frakt. «Ukjent frakt» betyr at butikken først viser frakten i kassen, og da regnes totalen uten frakt.
+  <p class="liten">Total = pris + frakt, og for butikker i utlandet også et anslag for norsk moms og fortollingsgebyr som betales ved levering. «Ukjent frakt» betyr at butikken først viser frakten i kassen, og da regnes totalen uten frakt.
      Varsel kommer når totalen er mer enn 10 % lavere enn den første prisen vi fant i samme butikk.</p>
 
   <h3>Totalpris over tid</h3>
@@ -240,8 +240,12 @@
     <p>Frakten tas med der butikken viser den på produktsiden. «Gratis» betyr gratis frakt for en ordre i denne størrelsen.
        «Ukjent» betyr at frakten først vises i kassen. Da regnes totalen uten frakt, så den virkelige prisen kan være litt høyere.</p>
     <h3>Euro blir kroner</h3>
-    <p>Butikker som oppgir pris i euro, regnes om til kroner med dagens offisielle kurs fra Norges Bank. Både europrisen og kroneprisen vises.
-       Merk at toll og norsk merverdiavgift kan komme i tillegg ved kjøp fra EU, avhengig av butikken.</p>
+    <p>Butikker som oppgir pris i euro, regnes om til kroner med dagens offisielle kurs fra Norges Bank. Både europrisen og kroneprisen vises.</p>
+    <h3>Moms og gebyr ved kjøp fra utlandet</h3>
+    <p>Kjøper du for mer enn 3 000 kr fra en butikk utenfor Norge, må du betale norsk merverdiavgift (25 % av varepris + frakt) og et fortollingsgebyr når pakken kommer.
+       Posten tar 278 kr per sending, andre fraktselskaper kan ta noe annet. For slike butikker legger Prisvakt til et <b>anslag</b> for dette i totalen.
+       De merkes «+ moms ved levering», og under totalen står hvor mye anslaget er. Toll på selve printeren er etter det vi vet 0 %, men sjekk gjerne tollberegneren hos Tolletaten.</p>
+    <p>Norske butikker, og utenlandske butikker som selger i kroner med moms inkludert (som 3DJake), har ingenting i tillegg.</p>
     <h3>Siden start</h3>
     <p>Viser hvor mye totalen har endret seg siden den første prisen vi fant i samme butikk. Grønn minus betyr billigere, rød pluss betyr dyrere.</p>
     <h3>Kampanje og førpris</h3>
@@ -297,11 +301,11 @@
     </ul>
   </div>
 
-  <p class="sig" id="signatur">Et Enur-program · versjon 1.0</p>
+  <p class="sig" id="signatur">Et Enur-program · versjon 1.1</p>
 </dialog>
 
 <script>
-const VERSJON = "1.0";
+const VERSJON = "1.1";
 const FARGER = ["var(--f1)", "var(--f2)", "var(--f3)", "var(--f4)", "#ff6b9d", "#9be15d"];
 const kr = n => n == null ? "–" : Math.round(n).toLocaleString("nb-NO") + " kr";
 const dato = d => new Date(d).toLocaleDateString("nb-NO", { day: "numeric", month: "short" });
@@ -346,6 +350,7 @@ function vis(d) {
     const merker = [
       b === billigst ? `<span class="merke billigst">Billigst</span>` : "",
       s.kampanje ? `<span class="merke kampanje">Kampanje</span>` : "",
+      s.avgift ? `<span class="merke" title="Norsk moms og fortollingsgebyr betales ved levering. Totalen er et anslag.">+ moms ved levering</span>` : "",
       s.feil ? `<span class="merke feil" title="${esc(s.feil)}">${s.kilde === "manuelt registrert pris" ? "Manuell pris" : "Kunne ikke lese"}</span>` : "",
     ].join("");
     const euro = s.valuta === "EUR" ? `<span class="forpris" style="text-decoration:none">${s.pris_original.toLocaleString("nb-NO")} €</span>` : "";
@@ -354,7 +359,7 @@ function vis(d) {
       <td data-l="Type">${esc(b.type)}<br><span class="liten">${esc(b.sted)}</span></td>
       <td class="tall" data-l="Pris">${s.forpris ? `<span class="forpris">${kr(s.forpris)}</span>` : ""}${kr(s.pris)}${euro}</td>
       <td class="tall" data-l="Frakt">${s.frakt == null ? `<span class="liten">Ukjent</span>` : s.frakt === 0 ? "Gratis" : kr(s.frakt)}</td>
-      <td class="tall total" data-l="Total">${kr(s.total)}</td>
+      <td class="tall total" data-l="Total">${kr(s.total)}${s.avgift ? `<br><span class="liten" style="font-weight:400">inkl. ca. ${kr(s.avgift)}<br>i moms og gebyr</span>` : ""}</td>
       <td data-l="Siden start" class="tall ${e < 0 ? "ned" : e > 0 ? "opp" : ""}">${e === 0 ? "±0 %" : (e > 0 ? "+" : "−") + Math.abs(e).toLocaleString("nb-NO") + " %"}<br><span class="liten">fra ${kr(b.forste.total)}</span></td>
       <td class="lager" data-l="Lager">${esc(s.lager) || `<span class="liten">Ukjent</span>`}</td>
     </tr>`;
@@ -408,7 +413,7 @@ function vis7(butikker) {
       <td class="tall" data-l="A: grunnpakke + 2 verktøy">${veiA}</td>
       <td class="tall" data-l="B: Multi-Colorist Combo">${veiB}</td>
       <td class="tall" data-l="Frakt">${frakt == null ? `<span class="liten">Ukjent</span>` : frakt === 0 ? "Gratis" : kr(frakt)}</td>
-      <td class="tall total" data-l="Total">${s.beste ? kr(s.beste) : "–"}</td>
+      <td class="tall total" data-l="Total">${s.beste ? kr(s.beste) : "–"}${s.beste && (s.beste_vei === "A" ? s.avgift_a : s.avgift_b) ? `<br><span class="liten" style="font-weight:400">inkl. ca. ${kr(s.beste_vei === "A" ? s.avgift_a : s.avgift_b)}<br>i moms og gebyr</span>` : ""}</td>
       <td data-l="Siden start" class="tall ${e < 0 ? "ned" : e > 0 ? "opp" : ""}">${!s.beste ? "–" : (e === 0 ? "±0 %" : (e > 0 ? "+" : "−") + Math.abs(e).toLocaleString("nb-NO") + " %") + `<br><span class="liten">fra ${kr(s.forste.total)}</span>`}</td>
     </tr>`;
   }).join("");

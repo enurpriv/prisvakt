@@ -64,6 +64,14 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-31",
+     "pris": 13253,
+     "frakt": 0,
+     "avgift": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -82,8 +90,9 @@
     "pris_original": 13253.0,
     "kampanje": true,
     "frakt": 0,
+    "avgift": 0,
     "total": 13253,
-    "dato": "2026-12-30"
+    "dato": "2026-12-31"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -173,6 +182,14 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-31",
+     "pris": 14490,
+     "frakt": null,
+     "avgift": 0,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -191,8 +208,9 @@
     "pris_original": 14490.0,
     "kampanje": false,
     "frakt": null,
+    "avgift": 0,
     "total": 14490,
-    "dato": "2026-12-30"
+    "dato": "2026-12-31"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -228,6 +246,12 @@
      "dato": "2026-12-30",
      "total": 17086,
      "vei": "A"
+    },
+    {
+     "dato": "2026-12-31",
+     "total": 17086,
+     "vei": "A",
+     "avgift": true
     }
    ],
    "sju": {
@@ -240,6 +264,7 @@
     "pakke_pris": null,
     "pakke_kilde": null,
     "vei_b": null,
+    "avgift_a": 0,
     "beste": 17086,
     "beste_vei": "A",
     "forste": {
@@ -315,6 +340,14 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-31",
+     "pris": 14490,
+     "frakt": null,
+     "avgift": 0,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -333,8 +366,9 @@
     "pris_original": 14490.0,
     "kampanje": false,
     "frakt": null,
+    "avgift": 0,
     "total": 14490,
-    "dato": "2026-12-30"
+    "dato": "2026-12-31"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -366,63 +400,80 @@
      "dato": "2026-12-15",
      "pris": 12461,
      "frakt": 0,
-     "total": 12461,
-     "kampanje": false
+     "total": 15854,
+     "kampanje": false,
+     "avgift": 3393
     },
     {
      "dato": "2026-12-17",
      "pris": 12451,
      "frakt": 0,
-     "total": 12451,
-     "kampanje": false
+     "total": 15842,
+     "kampanje": false,
+     "avgift": 3391
     },
     {
      "dato": "2026-12-18",
      "pris": 12294,
      "frakt": 0,
-     "total": 12294,
-     "kampanje": false
+     "total": 15646,
+     "kampanje": false,
+     "avgift": 3352
     },
     {
      "dato": "2026-12-21",
      "pris": 12241,
      "frakt": 0,
-     "total": 12241,
-     "kampanje": false
+     "total": 15579,
+     "kampanje": false,
+     "avgift": 3338
     },
     {
      "dato": "2026-12-22",
      "pris": 12241,
      "frakt": 0,
-     "total": 12241,
-     "kampanje": false
+     "total": 15579,
+     "kampanje": false,
+     "avgift": 3338
     },
     {
      "dato": "2026-12-23",
      "pris": 12208,
      "frakt": 0,
-     "total": 12208,
-     "kampanje": false
+     "total": 15538,
+     "kampanje": false,
+     "avgift": 3330
     },
     {
      "dato": "2026-12-25",
      "pris": 12208,
      "frakt": 0,
-     "total": 12208,
-     "kampanje": false
+     "total": 15538,
+     "kampanje": false,
+     "avgift": 3330
     },
     {
      "dato": "2026-12-28",
      "pris": 12212,
      "frakt": 0,
-     "total": 12212,
-     "kampanje": false
+     "total": 15543,
+     "kampanje": false,
+     "avgift": 3331
     },
     {
      "dato": "2026-12-30",
      "pris": 12205,
      "frakt": 0,
-     "total": 12205,
+     "total": 15534,
+     "kampanje": false,
+     "avgift": 3329
+    },
+    {
+     "dato": "2026-12-31",
+     "pris": 12205,
+     "frakt": 0,
+     "avgift": 3329,
+     "total": 15534,
      "kampanje": false
     }
    ],
@@ -442,43 +493,56 @@
     "pris_original": 1149,
     "kampanje": false,
     "frakt": 0,
-    "total": 12205,
-    "dato": "2026-12-30"
+    "avgift": 3329,
+    "total": 15534,
+    "dato": "2026-12-31"
    },
    "forste": {
     "dato": "2026-12-15",
     "pris": 12461,
     "frakt": 0,
-    "total": 12461,
-    "kampanje": false
+    "total": 15854,
+    "kampanje": false,
+    "avgift": 3393
    },
-   "endring_prosent": -2.1,
+   "endring_prosent": -2.0,
    "varsel_aktivt": false,
    "historikk7": [
     {
      "dato": "2026-12-22",
-     "total": 13839,
-     "vei": "B"
+     "total": 17577,
+     "vei": "B",
+     "avgift": true
     },
     {
      "dato": "2026-12-23",
-     "total": 13802,
-     "vei": "B"
+     "total": 17530,
+     "vei": "B",
+     "avgift": true
     },
     {
      "dato": "2026-12-25",
-     "total": 13802,
-     "vei": "B"
+     "total": 17530,
+     "vei": "B",
+     "avgift": true
     },
     {
      "dato": "2026-12-28",
-     "total": 13807,
-     "vei": "B"
+     "total": 17537,
+     "vei": "B",
+     "avgift": true
     },
     {
      "dato": "2026-12-30",
-     "total": 13799,
-     "vei": "B"
+     "total": 17527,
+     "vei": "B",
+     "avgift": true
+    },
+    {
+     "dato": "2026-12-31",
+     "total": 17527,
+     "vei": "B",
+     "avgift": true
     }
    ],
    "sju": {
@@ -490,14 +554,16 @@
     "pakke_navn": "Multi-Colorist Combo",
     "pakke_pris": 13799,
     "pakke_kilde": "manuelt registrert pris",
-    "vei_b": 13799,
+    "vei_b": 17527,
     "pakke_original": 1299,
-    "beste": 13799,
+    "avgift_b": 3728,
+    "beste": 17527,
     "beste_vei": "B",
     "forste": {
      "dato": "2026-12-22",
-     "total": 13839,
-     "vei": "B"
+     "total": 17577,
+     "vei": "B",
+     "avgift": true
     },
     "endring_prosent": -0.3,
     "varsel_aktivt": false
@@ -505,7 +571,7 @@
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-31T02:03+01:00",
+ "oppdatert": "2026-12-31T08:50+01:00",
  "euro": {
   "kurs": 10.6225,
   "dato": "2026-12-30"

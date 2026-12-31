@@ -1,5 +1,5 @@
 {
-  "_forklaring": "Butikkene som overvåkes. Endre her for å legge til eller fjerne. frakt: kroner (0 = gratis), null = ukjent. manuell_pris brukes bare hvis siden ikke kan leses. Fliken «7 verktøy»: verktoy_url = side for løst «P3C PrintTool 0,4 mm / 1,75 mm», verktoy_sok = søk som sjekker om butikken har fått verktøyet, pakke7_* = ferdig pakke med 7 verktøy.",
+  "_forklaring": "Butikkene som overvåkes. Endre her for å legge til eller fjerne. frakt: kroner (0 = gratis), null = ukjent. manuell_pris brukes bare hvis siden ikke kan leses. Fliken «7 verktøy»: verktoy_url = side for løst «P3C PrintTool 0,4 mm / 1,75 mm», verktoy_sok = søk som sjekker om butikken har fått verktøyet, pakke7_* = ferdig pakke med 7 verktøy. importavgift: anslag for norsk moms (mva) og fortollingsgebyr (gebyr, kr) som betales ved levering fra utlandet.",
   "butikker": [
     {
       "id": "3djake",
@@ -45,7 +45,12 @@
       "frakt_tekst": "Gratis frakt til Norge over 119 €",
       "manuell_pris": 1149,
       "pakke7_navn": "Multi-Colorist Combo",
-      "pakke7_manuell_pris": 1299
+      "pakke7_manuell_pris": 1299,
+      "importavgift": {
+        "mva": 0.25,
+        "gebyr": 278,
+        "tekst": "25 % moms + 278 kr fortollingsgebyr (Posten), betales ved levering"
+      }
     }
   ],
   "lete_etter_nye": {
