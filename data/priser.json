@@ -57,6 +57,13 @@
      "frakt": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2026-12-30",
+     "pris": 13253,
+     "frakt": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -76,7 +83,7 @@
     "kampanje": true,
     "frakt": 0,
     "total": 13253,
-    "dato": "2026-12-28"
+    "dato": "2026-12-30"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -159,6 +166,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-30",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -170,7 +184,7 @@
    "siste": {
     "pris": 14490,
     "forpris": null,
-    "lager": "Ikke på lager",
+    "lager": null,
     "kilde": "nettsiden",
     "feil": null,
     "valuta": "NOK",
@@ -178,7 +192,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-28"
+    "dato": "2026-12-30"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -207,6 +221,11 @@
     },
     {
      "dato": "2026-12-28",
+     "total": 17086,
+     "vei": "A"
+    },
+    {
+     "dato": "2026-12-30",
      "total": 17086,
      "vei": "A"
     }
@@ -289,6 +308,13 @@
      "frakt": null,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-30",
+     "pris": 14490,
+     "frakt": null,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -308,7 +334,7 @@
     "kampanje": false,
     "frakt": null,
     "total": 14490,
-    "dato": "2026-12-28"
+    "dato": "2026-12-30"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -391,6 +417,13 @@
      "frakt": 0,
      "total": 12212,
      "kampanje": false
+    },
+    {
+     "dato": "2026-12-30",
+     "pris": 12205,
+     "frakt": 0,
+     "total": 12205,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -400,7 +433,7 @@
    "valuta": "EUR",
    "frakt_tekst": "Gratis frakt til Norge over 119 €",
    "siste": {
-    "pris": 12212,
+    "pris": 12205,
     "forpris": null,
     "lager": null,
     "kilde": "manuelt registrert pris",
@@ -409,8 +442,8 @@
     "pris_original": 1149,
     "kampanje": false,
     "frakt": 0,
-    "total": 12212,
-    "dato": "2026-12-28"
+    "total": 12205,
+    "dato": "2026-12-30"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -419,7 +452,7 @@
     "total": 12461,
     "kampanje": false
    },
-   "endring_prosent": -2.0,
+   "endring_prosent": -2.1,
    "varsel_aktivt": false,
    "historikk7": [
     {
@@ -441,6 +474,11 @@
      "dato": "2026-12-28",
      "total": 13807,
      "vei": "B"
+    },
+    {
+     "dato": "2026-12-30",
+     "total": 13799,
+     "vei": "B"
     }
    ],
    "sju": {
@@ -450,31 +488,31 @@
     "verktoy_status": "Selges ikke her ennå",
     "vei_a": null,
     "pakke_navn": "Multi-Colorist Combo",
-    "pakke_pris": 13807,
+    "pakke_pris": 13799,
     "pakke_kilde": "manuelt registrert pris",
-    "vei_b": 13807,
+    "vei_b": 13799,
     "pakke_original": 1299,
-    "beste": 13807,
+    "beste": 13799,
     "beste_vei": "B",
     "forste": {
      "dato": "2026-12-22",
      "total": 13839,
      "vei": "B"
     },
-    "endring_prosent": -0.2,
+    "endring_prosent": -0.3,
     "varsel_aktivt": false
    }
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-29T03:59+01:00",
+ "oppdatert": "2026-12-31T02:03+01:00",
  "euro": {
-  "kurs": 10.6288,
-  "dato": "2026-12-28"
+  "kurs": 10.6225,
+  "dato": "2026-12-30"
  },
  "nye_butikker": {
   "Komplett": {
-   "status": "kunne ikke sjekke (The read operation timed out)",
+   "status": "ikke funnet",
    "sok": "https://www.komplett.no/search?q=bambu%20p3c"
   },
   "Elkjøp": {
@@ -482,7 +520,7 @@
    "sok": "https://www.elkjop.no/search?q=bambu%20p3c"
   },
   "Power": {
-   "status": "kunne ikke sjekke (HTTP Error 403: Forbidden)",
+   "status": "ikke funnet",
    "sok": "https://www.power.no/search/?q=bambu%20p3c"
   },
   "Kjell & Company": {
@@ -506,7 +544,7 @@
    "sok": "https://www.dustinhome.no/search/bambu%20p3c"
   },
   "CS Megastore": {
-   "status": "ikke funnet",
+   "status": "funnet",
    "sok": "https://www.csmegastore.no/l/0/s?sq=bambu+p3c"
   }
  }
