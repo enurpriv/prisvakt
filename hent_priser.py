@@ -102,6 +102,15 @@ LESERE = {"3djake": les_3djake, "polyalkemi": les_polyalkemi,
           "elefun": les_elefun, "bambu_eu": les_bambu_eu}
 
 
+def importavgift(b, beløp):
+    """Anslag for norsk merverdiavgift og fortollingsgebyr ved kjøp fra utlandet over 3 000 kr.
+    Betales ved levering i Norge. beløp = varepris + frakt i kroner. Gir 0 for norske butikker."""
+    imp = b.get("importavgift")
+    if not imp:
+        return 0
+    return round(beløp * imp["mva"] + imp["gebyr"])
+
+
 def sjekk_butikk(b, kurs):
     """Leser én butikk. Gir en rad med pris, frakt, total osv."""
     rad = {"pris": None, "forpris": None, "lager": None, "kilde": "nettsiden", "feil": None}
@@ -127,7 +136,8 @@ def sjekk_butikk(b, kurs):
         rad["forpris"] = round(rad["forpris"] * faktor)
     rad["kampanje"] = bool(rad["forpris"] and rad["forpris"] > rad["pris"])
     rad["frakt"] = b.get("frakt")
-    rad["total"] = rad["pris"] + (rad["frakt"] or 0)
+    rad["avgift"] = importavgift(b, rad["pris"] + (rad["frakt"] or 0))
+    rad["total"] = rad["pris"] + (rad["frakt"] or 0) + rad["avgift"]
     return rad
 
 
@@ -165,13 +175,31 @@ def sjekk_sju(b, rad, kurs):
         sju.update(pakke_pris=round(b["pakke7_manuell_pris"] * faktor), pakke_original=b["pakke7_manuell_pris"],
                    pakke_kilde="manuelt registrert pris")
     if rad.get("pris") is not None and sju["verktoy_pris"]:
-        sju["vei_a"] = rad["pris"] + 2 * sju["verktoy_pris"] + frakt
+        varer = rad["pris"] + 2 * sju["verktoy_pris"] + frakt
+        sju["avgift_a"] = importavgift(b, varer)
+        sju["vei_a"] = varer + sju["avgift_a"]
     if sju["pakke_pris"]:
-        sju["vei_b"] = sju["pakke_pris"] + frakt
+        sju["avgift_b"] = importavgift(b, sju["pakke_pris"] + frakt)
+        sju["vei_b"] = sju["pakke_pris"] + frakt + sju["avgift_b"]
     veier = [v for v in (sju["vei_a"], sju["vei_b"]) if v]
     sju["beste"] = min(veier) if veier else None
     sju["beste_vei"] = None if not veier else ("A" if sju["beste"] == sju["vei_a"] else "B")
     return sju
+
+
+def legg_avgift_på_gamle_priser(b, lagret):
+    """Engangsretting (31.12.2026): priser lagret før moms og gebyr ble regnet med for en
+    utenlandsk butikk, får anslaget lagt til, så grafen og 10 %-varselet sammenligner likt med likt."""
+    if not b.get("importavgift"):
+        return
+    for p in lagret.get("historikk", []):
+        if "avgift" not in p:
+            p["avgift"] = importavgift(b, p["pris"] + (p.get("frakt") or 0))
+            p["total"] = p["pris"] + (p.get("frakt") or 0) + p["avgift"]
+    for p in lagret.get("historikk7", []):
+        if "avgift" not in p:   # her lå bare totalen (varer + frakt)
+            p["total"] += importavgift(b, p["total"])
+            p["avgift"] = True
 
 
 def lagre_punkt(hist, punkt):
@@ -291,8 +319,9 @@ def main():
         print(f"{b['navn']}: {rad.get('total')} kr  {rad.get('lager') or ''} {rad.get('feil') or ''}")
         if rad["pris"] is None:
             continue
+        legg_avgift_på_gamle_priser(b, lagret)
         lagre_punkt(lagret["historikk"], {"dato": dato, "pris": rad["pris"], "frakt": rad["frakt"],
-                                          "total": rad["total"], "kampanje": rad["kampanje"]})
+                                          "avgift": rad["avgift"], "total": rad["total"], "kampanje": rad["kampanje"]})
         lagret["forste"] = lagret["historikk"][0]
         fall = kanskje_varsle(data, b["id"], b["navn"], b["url"], dato, rad["total"], lagret["forste"]["total"])
         lagret["endring_prosent"] = -fall
@@ -303,7 +332,7 @@ def main():
         print(f"   7 verktøy: A={sju['vei_a']} B={sju['vei_b']} ({sju['verktoy_status']})")
         h7 = lagret.setdefault("historikk7", [])
         if sju["beste"]:
-            lagre_punkt(h7, {"dato": dato, "total": sju["beste"], "vei": sju["beste_vei"]})
+            lagre_punkt(h7, {"dato": dato, "total": sju["beste"], "vei": sju["beste_vei"], "avgift": True})
             fall7 = kanskje_varsle(data, b["id"] + "-7", b["navn"], b.get("verktoy_url") or b["url"],
                                    dato, sju["beste"], h7[0]["total"], variant="7 verktøy")
             sju.update(forste=h7[0], endring_prosent=-fall7, varsel_aktivt=fall7 > GRENSE)
