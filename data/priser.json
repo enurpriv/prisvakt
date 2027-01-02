@@ -72,6 +72,14 @@
      "avgift": 0,
      "total": 13253,
      "kampanje": true
+    },
+    {
+     "dato": "2027-01-01",
+     "pris": 13253,
+     "frakt": 0,
+     "avgift": 0,
+     "total": 13253,
+     "kampanje": true
     }
    ],
    "navn": "3DJake Norge",
@@ -92,7 +100,7 @@
     "frakt": 0,
     "avgift": 0,
     "total": 13253,
-    "dato": "2026-12-31"
+    "dato": "2027-01-01"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -190,6 +198,14 @@
      "avgift": 0,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2027-01-01",
+     "pris": 14490,
+     "frakt": null,
+     "avgift": 0,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Polyalkemi",
@@ -201,7 +217,7 @@
    "siste": {
     "pris": 14490,
     "forpris": null,
-    "lager": null,
+    "lager": "11 på lager",
     "kilde": "nettsiden",
     "feil": null,
     "valuta": "NOK",
@@ -210,7 +226,7 @@
     "frakt": null,
     "avgift": 0,
     "total": 14490,
-    "dato": "2026-12-31"
+    "dato": "2027-01-01"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -249,6 +265,12 @@
     },
     {
      "dato": "2026-12-31",
+     "total": 17086,
+     "vei": "A",
+     "avgift": true
+    },
+    {
+     "dato": "2027-01-01",
      "total": 17086,
      "vei": "A",
      "avgift": true
@@ -348,6 +370,14 @@
      "avgift": 0,
      "total": 14490,
      "kampanje": false
+    },
+    {
+     "dato": "2027-01-01",
+     "pris": 14490,
+     "frakt": null,
+     "avgift": 0,
+     "total": 14490,
+     "kampanje": false
     }
    ],
    "navn": "Elefun",
@@ -368,7 +398,7 @@
     "frakt": null,
     "avgift": 0,
     "total": 14490,
-    "dato": "2026-12-31"
+    "dato": "2027-01-01"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -475,6 +505,14 @@
      "avgift": 3329,
      "total": 15534,
      "kampanje": false
+    },
+    {
+     "dato": "2027-01-01",
+     "pris": 12171,
+     "frakt": 0,
+     "avgift": 3321,
+     "total": 15492,
+     "kampanje": false
     }
    ],
    "navn": "Bambu Lab EU",
@@ -484,7 +522,7 @@
    "valuta": "EUR",
    "frakt_tekst": "Gratis frakt til Norge over 119 €",
    "siste": {
-    "pris": 12205,
+    "pris": 12171,
     "forpris": null,
     "lager": null,
     "kilde": "manuelt registrert pris",
@@ -493,9 +531,9 @@
     "pris_original": 1149,
     "kampanje": false,
     "frakt": 0,
-    "avgift": 3329,
-    "total": 15534,
-    "dato": "2026-12-31"
+    "avgift": 3321,
+    "total": 15492,
+    "dato": "2027-01-01"
    },
    "forste": {
     "dato": "2026-12-15",
@@ -505,7 +543,7 @@
     "kampanje": false,
     "avgift": 3393
    },
-   "endring_prosent": -2.0,
+   "endring_prosent": -2.3,
    "varsel_aktivt": false,
    "historikk7": [
     {
@@ -543,6 +581,12 @@
      "total": 17527,
      "vei": "B",
      "avgift": true
+    },
+    {
+     "dato": "2027-01-01",
+     "total": 17478,
+     "vei": "B",
+     "avgift": true
     }
    ],
    "sju": {
@@ -552,12 +596,12 @@
     "verktoy_status": "Selges ikke her ennå",
     "vei_a": null,
     "pakke_navn": "Multi-Colorist Combo",
-    "pakke_pris": 13799,
+    "pakke_pris": 13760,
     "pakke_kilde": "manuelt registrert pris",
-    "vei_b": 17527,
+    "vei_b": 17478,
     "pakke_original": 1299,
-    "avgift_b": 3728,
-    "beste": 17527,
+    "avgift_b": 3718,
+    "beste": 17478,
     "beste_vei": "B",
     "forste": {
      "dato": "2026-12-22",
@@ -565,16 +609,16 @@
      "vei": "B",
      "avgift": true
     },
-    "endring_prosent": -0.3,
+    "endring_prosent": -0.6,
     "varsel_aktivt": false
    }
   }
  },
  "varsler": [],
- "oppdatert": "2026-12-31T09:30+01:00",
+ "oppdatert": "2027-01-02T02:13+01:00",
  "euro": {
-  "kurs": 10.6225,
-  "dato": "2026-12-30"
+  "kurs": 10.593,
+  "dato": "2026-12-31"
  },
  "nye_butikker": {
   "Komplett": {
@@ -612,7 +656,7 @@
   "CS Megastore": {
    "status": "ikke funnet",
    "sok": "https://www.csmegastore.no/l/0/s?sq=bambu+p3c",
-   "merknad": "bare tilbehør (høyeste pris 1527 kr)"
+   "merknad": "bare tilbehør (høyeste pris 1522 kr)"
   }
  }
 }
